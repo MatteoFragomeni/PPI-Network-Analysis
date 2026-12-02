@@ -1,8 +1,11 @@
 
 import pytest
+import pandas as pd
 
-from ppi_analysis.preprocessing import read_protein_list
-
+from ppi_analysis.preprocessing import (
+    read_protein_list,
+    preprocess_interactions,
+)
 
 def test_read_valid_csv(tmp_path):
     """Test reading a valid CSV protein list."""
@@ -93,3 +96,167 @@ def test_case_is_preserved(tmp_path):
     result = read_protein_list(file_path)
 
     assert result == ["Tp53", "MDM2"]
+
+
+
+
+def create_interaction_data():
+    """Create a small example PPI interaction DataFrame."""
+    return pd.DataFrame(
+        {
+            "protein_a": ["TP53", "MDM2", "TP53"],
+            "protein_b": ["MDM2", "TP53", "ATM"],
+            "string_id_a": [
+                "9606.TP53",
+                "9606.MDM2",
+                "9606.TP53",
+            ],
+            "string_id_b": [
+                "9606.MDM2",
+                "9606.TP53",
+                "9606.ATM",
+            ],
+            "combined_score": [900, 950, 850],
+            "experimental": [700, 800, 600],
+        }
+    )
+
+
+def test_preprocess_interactions_basic():
+    """Test basic preprocessing and duplicate aggregation."""
+    raw_data = create_interaction_data()
+
+    cleaned, report = preprocess_interactions(raw_data)
+
+    assert len(cleaned) == 2
+    assert report["input_rows"] == 3
+    assert report["output_rows"] == 2
+    assert report["duplicate_rows_removed"] == 1
+
+    assert (
+        cleaned.loc[
+            (cleaned["protein_a"] == "MDM2")
+            & (cleaned["protein_b"] == "TP53"),
+            "combined_score",
+        ].iloc[0]
+        == 950
+    )
+
+
+def test_undirected_pair_standardization():
+    """Test that reciprocal interactions become the same pair."""
+    raw_data = create_interaction_data()
+
+    cleaned, _ = preprocess_interactions(raw_data)
+
+    assert (
+        (cleaned["protein_a"] == "MDM2")
+        & (cleaned["protein_b"] == "TP53")
+    ).any()
+
+
+def test_duplicate_count_and_evidence_scores():
+    """Test maximum score and duplicate count aggregation."""
+    raw_data = create_interaction_data()
+
+    cleaned, _ = preprocess_interactions(raw_data)
+
+    interaction = cleaned.loc[
+        (cleaned["protein_a"] == "MDM2")
+        & (cleaned["protein_b"] == "TP53")
+    ].iloc[0]
+
+    assert interaction["combined_score"] == 950
+    assert interaction["experimental"] == 800
+    assert interaction["duplicate_count"] == 2
+
+
+def test_invalid_identifiers_are_removed():
+    """Test removal of interactions with missing identifiers."""
+    raw_data = create_interaction_data()
+    raw_data.loc[0, "protein_a"] = ""
+
+    cleaned, report = preprocess_interactions(raw_data)
+
+    assert report["invalid_identifiers"] == 1
+    assert len(cleaned) == 2
+
+
+def test_invalid_scores_are_removed():
+    """Test removal of invalid combined scores."""
+    raw_data = create_interaction_data()
+    raw_data.loc[0, "combined_score"] = 1200
+
+    cleaned, report = preprocess_interactions(raw_data)
+
+    assert report["invalid_scores"] == 1
+    assert len(cleaned) == 2
+
+
+def test_self_interactions_are_removed():
+    """Test removal of self-interactions."""
+    raw_data = create_interaction_data()
+
+    self_interaction = pd.DataFrame(
+        {
+            "protein_a": ["EGFR"],
+            "protein_b": ["EGFR"],
+            "string_id_a": ["9606.EGFR"],
+            "string_id_b": ["9606.EGFR"],
+            "combined_score": [900],
+        }
+    )
+
+    raw_data = pd.concat(
+        [raw_data, self_interaction],
+        ignore_index=True,
+    )
+
+    cleaned, report = preprocess_interactions(raw_data)
+
+    assert report["self_interactions"] == 1
+    assert not (cleaned["protein_a"] == cleaned["protein_b"]).any()
+
+
+def test_inconsistent_string_mapping_raises_error():
+    """Test that conflicting STRING IDs for one symbol raise an error."""
+    raw_data = create_interaction_data()
+
+    raw_data.loc[2, "string_id_a"] = "9606.DIFFERENT"
+
+    with pytest.raises(ValueError, match="Inconsistent STRING IDs"):
+        preprocess_interactions(raw_data)
+
+
+def test_original_dataframe_is_not_modified():
+    """Test that preprocessing preserves the original DataFrame."""
+    raw_data = create_interaction_data()
+    original_data = raw_data.copy(deep=True)
+
+    preprocess_interactions(raw_data)
+
+    pd.testing.assert_frame_equal(raw_data, original_data)
+
+
+def test_missing_required_column_raises_error():
+    """Test that missing required columns raise ValueError."""
+    raw_data = create_interaction_data().drop(columns=["string_id_a"])
+
+    with pytest.raises(ValueError, match="Missing required columns"):
+        preprocess_interactions(raw_data)
+
+
+def test_no_valid_interactions_raises_error():
+    """Test that an input containing only self-interactions is rejected."""
+    raw_data = pd.DataFrame(
+        {
+            "protein_a": ["TP53"],
+            "protein_b": ["TP53"],
+            "string_id_a": ["9606.TP53"],
+            "string_id_b": ["9606.TP53"],
+            "combined_score": [900],
+        }
+    )
+
+    with pytest.raises(ValueError, match="No valid interactions remain"):
+        preprocess_interactions(raw_data)
