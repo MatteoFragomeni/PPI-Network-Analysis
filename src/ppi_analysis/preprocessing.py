@@ -210,7 +210,7 @@ def preprocess_interactions(
         "coexpression",
         "neighborhood",
         "fusion",
-        "cooccurrence",
+        "phylogenetic_profile",
     ]
 
     for column in evidence_columns:
