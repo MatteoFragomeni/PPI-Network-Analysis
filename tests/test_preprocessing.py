@@ -127,8 +127,9 @@ def test_preprocess_interactions_basic():
     """Test basic preprocessing and duplicate aggregation."""
     raw_data = create_interaction_data()
 
-    cleaned, report = preprocess_interactions(raw_data)
-
+    cleaned, evidence, report = preprocess_interactions(raw_data)
+    assert isinstance(evidence, pd.DataFrame)
+    assert len(evidence) == len(raw_data)
     assert len(cleaned) == 2
     assert report["input_rows"] == 3
     assert report["output_rows"] == 2
@@ -148,8 +149,8 @@ def test_undirected_pair_standardization():
     """Test that reciprocal interactions become the same pair."""
     raw_data = create_interaction_data()
 
-    cleaned, _ = preprocess_interactions(raw_data)
-
+    cleaned, evidence, _ = preprocess_interactions(raw_data)
+    assert len(evidence) == len(raw_data)
     assert (
         (cleaned["protein_a"] == "MDM2")
         & (cleaned["protein_b"] == "TP53")
@@ -160,13 +161,13 @@ def test_duplicate_count_and_evidence_scores():
     """Test maximum score and duplicate count aggregation."""
     raw_data = create_interaction_data()
 
-    cleaned, _ = preprocess_interactions(raw_data)
+    cleaned, evidence, _ = preprocess_interactions(raw_data)
 
     interaction = cleaned.loc[
         (cleaned["protein_a"] == "MDM2")
         & (cleaned["protein_b"] == "TP53")
     ].iloc[0]
-
+    assert len(evidence) == len(raw_data)
     assert interaction["combined_score"] == 950
     assert interaction["experimental"] == 800
     assert interaction["duplicate_count"] == 2
@@ -177,19 +178,21 @@ def test_invalid_identifiers_are_removed():
     raw_data = create_interaction_data()
     raw_data.loc[0, "protein_a"] = ""
 
-    cleaned, report = preprocess_interactions(raw_data)
+    cleaned, evidence, report = preprocess_interactions(raw_data)
 
+    assert len(cleaned) == len(raw_data) - 1
+    assert len(evidence) == len(raw_data) - 1
     assert report["invalid_identifiers"] == 1
-    assert len(cleaned) == 2
-
+    assert report["evidence_rows_preserved"] == len(raw_data) - 1
 
 def test_invalid_scores_are_removed():
     """Test removal of invalid combined scores."""
     raw_data = create_interaction_data()
     raw_data.loc[0, "combined_score"] = 1200
 
-    cleaned, report = preprocess_interactions(raw_data)
-
+    cleaned, evidence, report = preprocess_interactions(raw_data)
+    assert len(evidence) == report["evidence_rows_preserved"]
+    assert report["evidence_rows_preserved"] == len(raw_data) - 1
     assert report["invalid_scores"] == 1
     assert len(cleaned) == 2
 
@@ -213,8 +216,9 @@ def test_self_interactions_are_removed():
         ignore_index=True,
     )
 
-    cleaned, report = preprocess_interactions(raw_data)
-
+    cleaned, evidence, report = preprocess_interactions(raw_data)
+    assert len(evidence) == len(raw_data) - 1
+    assert report["self_interactions"] == 1
     assert report["self_interactions"] == 1
     assert not (cleaned["protein_a"] == cleaned["protein_b"]).any()
 
@@ -370,3 +374,72 @@ def test_filter_interactions_empty_dataframe():
     assert report["input_rows"] == 0
     assert report["retained_rows"] == 0
     assert report["removed_rows"] == 0
+
+
+
+def test_duplicate_interactions_preserve_all_metadata():
+    """Test that duplicate interactions retain all original metadata."""
+
+    raw_data = pd.DataFrame(
+        {
+            "protein_a": ["TP53", "MDM2"],
+            "protein_b": ["MDM2", "TP53"],
+            "string_id_a": [
+                "9606.ENSP00000269305",
+                "9606.ENSP00000258149",
+            ],
+            "string_id_b": [
+                "9606.ENSP00000258149",
+                "9606.ENSP00000269305",
+            ],
+            "combined_score": [900, 950],
+            "source": ["experimental", "database"],
+            "evidence_id": ["evidence_1", "evidence_2"],
+        }
+    )
+
+    cleaned, evidence, report = preprocess_interactions(raw_data)
+
+    # The graph table must contain only one undirected interaction.
+    assert len(cleaned) == 1
+    assert cleaned.loc[0, "duplicate_count"] == 2
+    assert cleaned.loc[0, "combined_score"] == 950
+
+    # The evidence table must preserve both original records.
+    assert len(evidence) == 2
+    assert set(evidence["source"]) == {"experimental", "database"}
+    assert set(evidence["evidence_id"]) == {
+        "evidence_1",
+        "evidence_2",
+    }
+
+    assert report["evidence_rows_preserved"] == 2
+    assert report["duplicate_rows_removed"] == 1
+
+
+def test_empty_interaction_dataframe():
+    """Test that an empty interaction table is handled correctly."""
+
+    raw_data = pd.DataFrame(
+        columns=[
+            "protein_a",
+            "protein_b",
+            "string_id_a",
+            "string_id_b",
+            "combined_score",
+            "experimental",
+        ]
+    )
+
+    cleaned, evidence, report = preprocess_interactions(raw_data)
+
+    assert cleaned.empty
+    assert evidence.empty
+
+    assert "duplicate_count" in cleaned.columns
+    assert "experimental" in cleaned.columns
+
+    assert report["input_rows"] == 0
+    assert report["evidence_rows_preserved"] == 0
+    assert report["output_rows"] == 0
+    assert report["duplicate_rows_removed"] == 0

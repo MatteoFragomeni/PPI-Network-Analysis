@@ -99,13 +99,17 @@ def read_protein_list(file_path: str | Path) -> list[str]:
 
 
 
+
 def preprocess_interactions(
     raw_interactions: pd.DataFrame,
-) -> tuple[pd.DataFrame, dict[str, int]]:
+) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, int]]:
     """Validate, clean and deduplicate PPI interaction data.
 
-    Protein pairs are treated as undirected interactions. Duplicate
-    interactions are aggregated using the maximum available score.
+    All valid original interaction records and their metadata are
+    preserved in a separate evidence table.
+
+    Duplicate interactions are aggregated using the maximum available
+    score in the cleaned interaction table.
 
     Parameters
     ----------
@@ -115,9 +119,8 @@ def preprocess_interactions(
 
     Returns
     -------
-    tuple[pandas.DataFrame, dict[str, int]]
-        A cleaned interaction DataFrame and a dictionary summarizing
-        the preprocessing operations.
+    tuple[pandas.DataFrame, pandas.DataFrame, dict[str, int]]
+        Cleaned interactions, preserved evidence records and a report.
 
     Raises
     ------
@@ -146,8 +149,7 @@ def preprocess_interactions(
             f"{sorted(missing_columns)}"
         )
 
-    if raw_interactions.empty:
-        raise ValueError("The input interaction table is empty.")
+    
 
     # Work on a copy to preserve the original DataFrame.
     data = raw_interactions.copy(deep=True)
@@ -158,9 +160,48 @@ def preprocess_interactions(
         "invalid_scores": 0,
         "self_interactions": 0,
         "duplicate_rows_removed": 0,
+        "evidence_rows_preserved": 0,
         "output_rows": 0,
     }
+# Handle an empty interaction table as a valid result.
+    if data.empty:
+        evidence_columns = [
+            "experimental",
+            "database",
+            "textmining",
+            "coexpression",
+            "neighborhood",
+            "fusion",
+            "phylogenetic_profile",
+        ]
 
+        standard_columns = [
+            "protein_a",
+            "protein_b",
+            "string_id_a",
+            "string_id_b",
+            "combined_score",
+        ]
+
+        optional_columns = [
+            column
+            for column in evidence_columns
+            if column in data.columns
+        ]
+
+        cleaned_data = pd.DataFrame(
+            columns=standard_columns + optional_columns + ["duplicate_count"]
+        )
+
+        logger.warning(
+            "No interactions available for preprocessing."
+        )
+
+        return (
+            cleaned_data,
+            data.copy(),
+            report,
+        )
     # Clean identifier columns.
     identifier_columns = [
         "protein_a",
@@ -192,7 +233,12 @@ def preprocess_interactions(
         errors="coerce",
     )
 
-    valid_scores = data["combined_score"].between(0, 1000)
+    valid_scores = (
+        data["combined_score"].between(0, 1000)
+        & data["combined_score"].map(
+            lambda value: pd.notna(value) and math.isfinite(value)
+        )
+    )
 
     report["invalid_scores"] = int((~valid_scores).sum())
     data = data.loc[valid_scores].copy()
@@ -220,8 +266,11 @@ def preprocess_interactions(
                 errors="coerce",
             )
 
-    # Remove self-interactions.
-    self_interactions = data["protein_a"] == data["protein_b"]
+    # Remove self-interactions using both Gene Symbols and STRING IDs.
+    self_interactions = (
+        (data["protein_a"] == data["protein_b"])
+        | (data["string_id_a"] == data["string_id_b"])
+    )
 
     report["self_interactions"] = int(self_interactions.sum())
     data = data.loc[~self_interactions].copy()
@@ -277,7 +326,12 @@ def preprocess_interactions(
 
         data.loc[reverse_order, column_b] = temporary
 
-    # Aggregate duplicate interactions.
+    # Preserve every valid original record and all its metadata.
+    evidence_table = data.copy(deep=True)
+
+    report["evidence_rows_preserved"] = len(evidence_table)
+
+    # Aggregate duplicate interactions for graph construction.
     aggregation_rules = {
         "string_id_a": "first",
         "string_id_b": "first",
@@ -288,7 +342,6 @@ def preprocess_interactions(
         if column in data.columns:
             aggregation_rules[column] = "max"
 
-    
     grouped = data.groupby(
         ["protein_a", "protein_b"],
         sort=True,
@@ -316,7 +369,7 @@ def preprocess_interactions(
 
     report["output_rows"] = len(cleaned_data)
 
-    # Keep a predictable column order.
+    # Keep a predictable column order in the graph interaction table.
     standard_columns = [
         "protein_a",
         "protein_b",
@@ -337,12 +390,18 @@ def preprocess_interactions(
 
     logger.info(
         "Interaction preprocessing completed: %d input rows, "
-        "%d output rows.",
+        "%d evidence records preserved, %d unique interactions.",
         report["input_rows"],
+        report["evidence_rows_preserved"],
         report["output_rows"],
     )
 
-    return cleaned_data.reset_index(drop=True), report
+    return (
+        cleaned_data.reset_index(drop=True),
+        evidence_table.reset_index(drop=True),
+        report,
+    )
+
 
 
 
