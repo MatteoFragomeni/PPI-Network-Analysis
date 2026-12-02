@@ -6,6 +6,8 @@ import requests
 from ppi_analysis.data_retrieval import (
     map_proteins_to_string,
     fetch_string_network,
+    retrieve_ppi_network,
+    STRING_NETWORK_COLUMNS,
 )
 
 class MockResponse:
@@ -352,3 +354,128 @@ def test_fetch_string_network_unexpected_taxon(monkeypatch):
 
     with pytest.raises(RuntimeError):
         fetch_string_network(create_mapping())
+
+
+
+def test_retrieve_ppi_network_success(monkeypatch):
+    mapping = create_mapping()
+    unmapped = ["UNKNOWN"]
+
+    expected_network = pd.DataFrame(
+        {
+            "protein_a": ["TP53"],
+            "protein_b": ["MDM2"],
+            "combined_score": [950],
+        }
+    )
+
+    def mock_map_proteins(
+        protein_ids,
+        species,
+        timeout,
+    ):
+        assert protein_ids == ["TP53", "MDM2", "UNKNOWN"]
+        assert species == 9606
+        assert timeout == 30
+        return mapping, unmapped
+
+    def mock_fetch_network(
+        mapping,
+        species,
+        network_type,
+        add_nodes,
+        timeout,
+    ):
+        assert species == 9606
+        assert network_type == "physical"
+        assert add_nodes == 5
+        assert timeout == 30
+        return expected_network
+
+    monkeypatch.setattr(
+        "ppi_analysis.data_retrieval.map_proteins_to_string",
+        mock_map_proteins,
+    )
+
+    monkeypatch.setattr(
+        "ppi_analysis.data_retrieval.fetch_string_network",
+        mock_fetch_network,
+    )
+
+    result_mapping, network, result_unmapped = (
+        retrieve_ppi_network(
+            protein_ids=["TP53", "MDM2", "UNKNOWN"],
+            network_type="physical",
+            add_nodes=5,
+        )
+    )
+
+    assert result_mapping.equals(mapping)
+    assert network.equals(expected_network)
+    assert result_unmapped == unmapped
+
+
+def test_retrieve_ppi_network_no_mapped_proteins(monkeypatch):
+    empty_mapping = pd.DataFrame(
+        columns=[
+            "input_protein",
+            "string_id",
+            "preferred_name",
+            "taxon_id",
+            "annotation",
+        ]
+    )
+
+    unmapped = ["UNKNOWN1", "UNKNOWN2"]
+
+    def mock_map_proteins(
+        protein_ids,
+        species,
+        timeout,
+    ):
+        return empty_mapping, unmapped
+
+    def mock_fetch_network(*args, **kwargs):
+        raise AssertionError(
+            "Network retrieval should not be called."
+        )
+
+    monkeypatch.setattr(
+        "ppi_analysis.data_retrieval.map_proteins_to_string",
+        mock_map_proteins,
+    )
+
+    monkeypatch.setattr(
+        "ppi_analysis.data_retrieval.fetch_string_network",
+        mock_fetch_network,
+    )
+
+    mapping, network, result_unmapped = retrieve_ppi_network(
+        protein_ids=["UNKNOWN1", "UNKNOWN2"]
+    )
+
+    assert mapping.empty
+    assert network.empty
+    assert list(network.columns) == STRING_NETWORK_COLUMNS
+    assert result_unmapped == unmapped   
+
+def test_map_proteins_rejects_mismatched_names(monkeypatch):
+    response_text = (
+        "queryItem\tstringId\tpreferredName\t"
+        "ncbiTaxonId\tannotation\n"
+        "TP53\t9606.ENSP00000269305\tTP53\t9606\tProtein\n"
+        "UNKNOWN_GENE\t9606.ENSP00000357113\tIFI16\t9606\tProtein\n"
+    )
+
+    def mock_post(*args, **kwargs):
+        return MockResponse(response_text)
+
+    monkeypatch.setattr(requests, "post", mock_post)
+
+    mapping, unmapped = map_proteins_to_string(
+        ["TP53", "UNKNOWN_GENE"]
+    )
+
+    assert mapping["input_protein"].tolist() == ["TP53"]
+    assert unmapped == ["UNKNOWN_GENE"]
+    assert "IFI16" not in mapping["preferred_name"].tolist()

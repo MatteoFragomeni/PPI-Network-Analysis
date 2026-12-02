@@ -13,7 +13,20 @@ logger = logging.getLogger(__name__)
 STRING_API_URL = "https://version-12-5.string-db.org/api"
 STRING_CALLER_IDENTITY = "ppi_network_analysis"
 DEFAULT_TIMEOUT = 30
-
+STRING_NETWORK_COLUMNS = [
+    "protein_a",
+    "protein_b",
+    "string_id_a",
+    "string_id_b",
+    "combined_score",
+    "neighborhood",
+    "fusion",
+    "phylogenetic_profile",
+    "coexpression",
+    "experimental",
+    "database",
+    "textmining",
+]
 
 def map_proteins_to_string(
     protein_ids: list[str],
@@ -197,7 +210,26 @@ def map_proteins_to_string(
         mapping["taxon_id"] == str(species)
     ].copy()
 
-    # Identify proteins that STRING did not map.
+    # Reject mappings where STRING returned a different protein name.
+    valid_mapping = (
+        mapping["input_protein"].str.casefold()
+        == mapping["preferred_name"].str.casefold()
+    )
+
+    mismatched = mapping.loc[~valid_mapping]
+
+    if not mismatched.empty:
+        logger.warning(
+            "STRING returned mismatched protein names. "
+            "These mappings will be rejected:\n%s",
+            mismatched[
+                ["input_protein", "preferred_name"]
+            ].to_string(index=False),
+        )
+
+    mapping = mapping.loc[valid_mapping].copy()
+
+    # Identify proteins that STRING did not map correctly.
     mapped_ids = set(mapping["input_protein"].dropna())
 
     unmapped_proteins = [
@@ -214,7 +246,7 @@ def map_proteins_to_string(
 
     if unmapped_proteins:
         logger.warning(
-            "Unrecognized protein identifiers: %s",
+            "Unrecognized or mismatched protein identifiers: %s",
             unmapped_proteins,
         )
 
@@ -378,26 +410,8 @@ def fetch_string_network(
         )
 
         if response.status_code == 404:
-            logger.warning(
-                "STRING returned no interactions for the submitted proteins."
-            )
-
-            return pd.DataFrame(
-                columns=[
-                    "protein_a",
-                    "protein_b",
-                    "string_id_a",
-                    "string_id_b",
-                    "combined_score",
-                    "neighborhood",
-                    "fusion",
-                    "phylogenetic_profile",
-                    "coexpression",
-                    "experimental",
-                    "database",
-                    "textmining",
-                ]
-            )
+            logger.warning("No interactions found in STRING.")
+            return pd.DataFrame(columns=STRING_NETWORK_COLUMNS)
 
         response.raise_for_status()
 
@@ -549,3 +563,82 @@ def fetch_string_network(
     )
 
     return network.reset_index(drop=True)
+
+
+
+def retrieve_ppi_network(
+    protein_ids: list[str],
+    species: int = 9606,
+    network_type: str = "functional",
+    add_nodes: int = 0,
+    timeout: int = DEFAULT_TIMEOUT,
+) -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
+    """Map input proteins to STRING and retrieve their PPI network.
+
+    This function coordinates protein identifier mapping and network
+    retrieval. If no input proteins can be mapped, it returns an empty
+    network DataFrame without making a network request.
+
+    Parameters
+    ----------
+    protein_ids : list[str]
+        Gene symbols to map and retrieve.
+    species : int, default=9606
+        NCBI taxonomy identifier of the organism.
+    network_type : str, default="functional"
+        STRING network type: "functional" or "physical".
+    add_nodes : int, default=0
+        Number of additional interactors to retrieve.
+    timeout : int, default=DEFAULT_TIMEOUT
+        HTTP request timeout in seconds.
+
+    Returns
+    -------
+    tuple[pd.DataFrame, pd.DataFrame, list[str]]
+        A tuple containing:
+        - mapping: input proteins mapped to STRING identifiers.
+        - network: retrieved protein-protein interactions.
+        - unmapped: input proteins that could not be mapped.
+
+    Raises
+    ------
+    ValueError
+        If the input parameters are invalid.
+    RuntimeError
+        If a STRING API request fails.
+    """
+    mapping, unmapped = map_proteins_to_string(
+        protein_ids=protein_ids,
+        species=species,
+        timeout=timeout,
+    )
+
+    if mapping.empty:
+        logger.warning(
+            "No input proteins could be mapped to STRING. "
+            "Network retrieval was skipped."
+        )
+
+        empty_network = pd.DataFrame(
+            columns=STRING_NETWORK_COLUMNS
+        )
+
+        return mapping, empty_network, unmapped
+
+    network = fetch_string_network(
+        mapping=mapping,
+        species=species,
+        network_type=network_type,
+        add_nodes=add_nodes,
+        timeout=timeout,
+    )
+
+    logger.info(
+        "STRING retrieval completed: %d mapped proteins, "
+        "%d interactions, %d unmapped proteins.",
+        len(mapping),
+        len(network),
+        len(unmapped),
+    )
+
+    return mapping, network, unmapped
