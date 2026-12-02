@@ -12,6 +12,9 @@ dependencies = [
     "requests>=2.32"
 ]
 
+[project.scripts]
+ppi-analysis = "ppi_analysis.cli:main"
+
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0"
