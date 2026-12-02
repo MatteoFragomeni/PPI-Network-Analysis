@@ -196,8 +196,8 @@ def create_network_response():
         "nscore\tfscore\tpscore\tascore\tescore\t"
         "dscore\ttscore\n"
         "9606.ENSP00000269305\t9606.ENSP00000258149\t"
-        "TP53\tMDM2\t9606\t950\t"
-        "100\t0\t0\t200\t900\t800\t700\n"
+        "TP53\tMDM2\t9606\t0.950\t"
+        "0.100\t0\t0\t0.200\t0.900\t0.800\t0.700\n"
     )
 
 
@@ -212,10 +212,10 @@ def test_fetch_string_network_success(monkeypatch):
     assert len(network) == 1
     assert network.loc[0, "protein_a"] == "TP53"
     assert network.loc[0, "protein_b"] == "MDM2"
-    assert network.loc[0, "combined_score"] == "950"
+    assert network.loc[0, "combined_score"] == 950
     assert network.loc[0, "string_id_a"] == "9606.ENSP00000269305"
-    assert network.loc[0, "experimental"] == "900"
-    assert network.loc[0, "phylogenetic_profile"] == "0"
+    assert network.loc[0, "experimental"] == 900
+    assert network.loc[0, "phylogenetic_profile"] == 0
 
 
 def test_fetch_string_network_additional_protein(monkeypatch):
@@ -223,7 +223,7 @@ def test_fetch_string_network_additional_protein(monkeypatch):
         "stringId_A\tstringId_B\tpreferredName_A\t"
         "preferredName_B\tncbiTaxonId\tscore\n"
         "9606.ENSP00000269305\t9606.ENSP00000999999\t"
-        "TP53\tNEWPROTEIN\t9606\t850\n"
+        "TP53\tNEWPROTEIN\t9606\t0.850\n"
     )
 
     def mock_post(*args, **kwargs):
@@ -239,7 +239,7 @@ def test_fetch_string_network_additional_protein(monkeypatch):
     assert network.loc[0, "protein_a"] == "TP53"
     assert network.loc[0, "protein_b"] == "NEWPROTEIN"
     assert network.loc[0, "string_id_b"] == "9606.ENSP00000999999"
-
+    assert network.loc[0, "combined_score"] == 850
 
 def test_fetch_string_network_physical_type(monkeypatch):
     captured = {}

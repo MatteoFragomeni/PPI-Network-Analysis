@@ -223,6 +223,7 @@ def map_proteins_to_string(
 
 
 
+
 def fetch_string_network(
     mapping: pd.DataFrame,
     species: int = 9606,
@@ -292,8 +293,8 @@ def fetch_string_network(
 
     if network_type not in {"functional", "physical"}:
         raise ValueError(
-        "network_type must be 'functional' or 'physical'."
-    )
+            "network_type must be 'functional' or 'physical'."
+        )
 
     if isinstance(add_nodes, bool) or not isinstance(add_nodes, int):
         raise TypeError("add_nodes must be an integer.")
@@ -410,6 +411,7 @@ def fetch_string_network(
             "STRING returned an empty network response."
         )
 
+    # Parse the TSV response.
     try:
         raw_network = pd.read_csv(
             StringIO(response.text),
@@ -479,6 +481,46 @@ def fetch_string_network(
             network[project_column] = raw_network[string_column]
         else:
             network[project_column] = pd.NA
+
+    # Convert STRING scores from the 0-1 scale to the 0-1000 scale.
+    score_columns = [
+        "combined_score",
+        "neighborhood",
+        "fusion",
+        "phylogenetic_profile",
+        "coexpression",
+        "experimental",
+        "database",
+        "textmining",
+    ]
+
+    for column in score_columns:
+        numeric_scores = pd.to_numeric(
+            network[column],
+            errors="coerce",
+        )
+
+        # Combined scores are mandatory; evidence scores may be missing.
+        if column == "combined_score" and numeric_scores.isna().any():
+            raise RuntimeError(
+                "STRING returned invalid combined scores."
+            )
+
+        invalid_scores = (
+            numeric_scores.notna()
+            & ~numeric_scores.between(0, 1)
+        )
+
+        if invalid_scores.any():
+            raise RuntimeError(
+                f"STRING returned invalid values for {column}."
+            )
+
+        network[column] = (
+            (numeric_scores * 1000)
+            .round()
+            .astype("Int64")
+        )
 
     # Check that all interaction endpoints have usable identifiers.
     identifier_columns = [
