@@ -3,8 +3,10 @@ import pytest
 import pandas as pd
 import requests
 
-from ppi_analysis.data_retrieval import map_proteins_to_string
-
+from ppi_analysis.data_retrieval import (
+    map_proteins_to_string,
+    fetch_string_network,
+)
 
 class MockResponse:
     """Simulated HTTP response for STRING API tests."""
@@ -157,3 +159,196 @@ def test_map_proteins_ignores_wrong_taxon(monkeypatch):
 
     assert mapping.empty
     assert unmapped == ["TP53"]
+
+
+
+class MockResponse:
+    """Simulated HTTP response for STRING API tests."""
+
+    def __init__(self, text="", status_code=200):
+        self.text = text
+        self.status_code = status_code
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise requests.exceptions.HTTPError(
+                f"HTTP error: {self.status_code}"
+            )
+
+
+def create_mapping():
+    return pd.DataFrame(
+        {
+            "input_protein": ["TP53", "MDM2"],
+            "string_id": [
+                "9606.ENSP00000269305",
+                "9606.ENSP00000258149",
+            ],
+            "taxon_id": ["9606", "9606"],
+        }
+    )
+
+
+def create_network_response():
+    return (
+        "stringId_A\tstringId_B\tpreferredName_A\t"
+        "preferredName_B\tncbiTaxonId\tscore\t"
+        "nscore\tfscore\tpscore\tascore\tescore\t"
+        "dscore\ttscore\n"
+        "9606.ENSP00000269305\t9606.ENSP00000258149\t"
+        "TP53\tMDM2\t9606\t950\t"
+        "100\t0\t0\t200\t900\t800\t700\n"
+    )
+
+
+def test_fetch_string_network_success(monkeypatch):
+    def mock_post(*args, **kwargs):
+        return MockResponse(create_network_response())
+
+    monkeypatch.setattr(requests, "post", mock_post)
+
+    network = fetch_string_network(create_mapping())
+
+    assert len(network) == 1
+    assert network.loc[0, "protein_a"] == "TP53"
+    assert network.loc[0, "protein_b"] == "MDM2"
+    assert network.loc[0, "combined_score"] == "950"
+    assert network.loc[0, "string_id_a"] == "9606.ENSP00000269305"
+    assert network.loc[0, "experimental"] == "900"
+    assert network.loc[0, "phylogenetic_profile"] == "0"
+
+
+def test_fetch_string_network_additional_protein(monkeypatch):
+    response_text = (
+        "stringId_A\tstringId_B\tpreferredName_A\t"
+        "preferredName_B\tncbiTaxonId\tscore\n"
+        "9606.ENSP00000269305\t9606.ENSP00000999999\t"
+        "TP53\tNEWPROTEIN\t9606\t850\n"
+    )
+
+    def mock_post(*args, **kwargs):
+        return MockResponse(response_text)
+
+    monkeypatch.setattr(requests, "post", mock_post)
+
+    network = fetch_string_network(
+        create_mapping(),
+        add_nodes=5,
+    )
+
+    assert network.loc[0, "protein_a"] == "TP53"
+    assert network.loc[0, "protein_b"] == "NEWPROTEIN"
+    assert network.loc[0, "string_id_b"] == "9606.ENSP00000999999"
+
+
+def test_fetch_string_network_physical_type(monkeypatch):
+    captured = {}
+
+    def mock_post(*args, **kwargs):
+        captured.update(kwargs["data"])
+        return MockResponse(create_network_response())
+
+    monkeypatch.setattr(requests, "post", mock_post)
+
+    fetch_string_network(
+        create_mapping(),
+        network_type="physical",
+    )
+
+    assert captured["network_type"] == "physical"
+    assert captured["required_score"] == 0
+    assert captured["add_nodes"] == 0
+
+
+def test_fetch_string_network_no_interactions(monkeypatch):
+    def mock_post(*args, **kwargs):
+        return MockResponse(status_code=404)
+
+    monkeypatch.setattr(requests, "post", mock_post)
+
+    network = fetch_string_network(create_mapping())
+
+    assert network.empty
+    assert "combined_score" in network.columns
+
+
+def test_fetch_string_network_connection_error(monkeypatch):
+    def mock_post(*args, **kwargs):
+        raise requests.exceptions.ConnectionError(
+            "Connection failed"
+        )
+
+    monkeypatch.setattr(requests, "post", mock_post)
+
+    with pytest.raises(RuntimeError):
+        fetch_string_network(create_mapping())
+
+
+def test_fetch_string_network_empty_mapping():
+    mapping = pd.DataFrame(
+        columns=["input_protein", "string_id", "taxon_id"]
+    )
+
+    with pytest.raises(ValueError):
+        fetch_string_network(mapping)
+
+
+def test_fetch_string_network_missing_mapping_column():
+    mapping = pd.DataFrame(
+        {"input_protein": ["TP53"], "string_id": ["9606.TEST"]}
+    )
+
+    with pytest.raises(ValueError):
+        fetch_string_network(mapping)
+
+
+def test_fetch_string_network_wrong_species():
+    mapping = create_mapping()
+    mapping["taxon_id"] = "10090"
+
+    with pytest.raises(ValueError):
+        fetch_string_network(mapping, species=9606)
+
+
+def test_fetch_string_network_invalid_network_type():
+    with pytest.raises(ValueError):
+        fetch_string_network(
+            create_mapping(),
+            network_type="regulatory",
+        )
+
+
+def test_fetch_string_network_invalid_add_nodes():
+    with pytest.raises(ValueError):
+        fetch_string_network(
+            create_mapping(),
+            add_nodes=-1,
+        )
+
+
+def test_fetch_string_network_invalid_api_response(monkeypatch):
+    def mock_post(*args, **kwargs):
+        return MockResponse(
+            "unexpected_column\tanother_column\n"
+        )
+
+    monkeypatch.setattr(requests, "post", mock_post)
+
+    with pytest.raises(RuntimeError):
+        fetch_string_network(create_mapping())
+
+
+def test_fetch_string_network_unexpected_taxon(monkeypatch):
+    response_text = (
+        "stringId_A\tstringId_B\tpreferredName_A\t"
+        "preferredName_B\tncbiTaxonId\tscore\n"
+        "10090.A\t10090.B\tTP53\tMDM2\t10090\t900\n"
+    )
+
+    def mock_post(*args, **kwargs):
+        return MockResponse(response_text)
+
+    monkeypatch.setattr(requests, "post", mock_post)
+
+    with pytest.raises(RuntimeError):
+        fetch_string_network(create_mapping())
