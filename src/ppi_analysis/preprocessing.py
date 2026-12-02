@@ -3,7 +3,8 @@
 
 import logging
 from pathlib import Path
-
+import math
+from numbers import Real
 import pandas as pd
 
 
@@ -342,4 +343,102 @@ def preprocess_interactions(
     )
 
     return cleaned_data.reset_index(drop=True), report
+
+
+
+
+def filter_interactions(
+    interactions: pd.DataFrame,
+    threshold: float = 700,
+) -> tuple[pd.DataFrame, dict[str, int | float]]:
+    """Filter PPI interactions using a minimum combined score.
+
+    Interactions with a combined score greater than or equal to the
+    specified threshold are retained.
+
+    Parameters
+    ----------
+    interactions : pandas.DataFrame
+        Preprocessed interaction table containing a 'combined_score'
+        column.
+    threshold : float, default=700
+        Minimum combined score required to retain an interaction.
+        Must be a finite number between 0 and 1000.
+
+    Returns
+    -------
+    tuple[pandas.DataFrame, dict[str, int | float]]
+        A filtered copy of the interaction table and a report
+        containing the input, retained and removed row counts,
+        together with the applied threshold.
+
+    Raises
+    ------
+    TypeError
+        If the input is not a DataFrame or the threshold is not numeric.
+    ValueError
+        If the required column is missing, the threshold is outside
+        the valid range, or interaction scores are invalid.
+    """
+    if not isinstance(interactions, pd.DataFrame):
+        raise TypeError("Input must be a pandas DataFrame.")
+
+    if "combined_score" not in interactions.columns:
+        raise ValueError(
+            "The interaction table must contain a 'combined_score' column."
+        )
+
+    if isinstance(threshold, bool) or not isinstance(threshold, Real):
+        raise TypeError("Threshold must be a numeric value.")
+
+    if not math.isfinite(threshold) or not 0 <= threshold <= 1000:
+        raise ValueError(
+            "Threshold must be a finite number between 0 and 1000."
+        )
+
+    # Convert scores to numeric values for validation.
+    scores = pd.to_numeric(
+        interactions["combined_score"],
+        errors="coerce",
+    )
+
+    # Reject missing, non-numeric or out-of-range scores.
+    valid_scores = scores.notna()
+
+    if not valid_scores.all():
+        raise ValueError(
+            "The interaction table contains missing or non-numeric scores."
+        )
+
+    finite_scores = scores.map(math.isfinite)
+
+    if not finite_scores.all():
+        raise ValueError(
+            "The interaction table contains non-finite scores."
+        )
+
+    if not scores.between(0, 1000).all():
+        raise ValueError(
+            "Combined scores must be between 0 and 1000."
+        )
+
+    # Apply the inclusive confidence threshold.
+    filtered = interactions.loc[scores >= threshold].copy()
+
+    report = {
+        "input_rows": len(interactions),
+        "retained_rows": len(filtered),
+        "removed_rows": len(interactions) - len(filtered),
+        "threshold": threshold,
+    }
+
+    logger.info(
+        "Interaction filtering completed: %d retained, %d removed "
+        "(threshold: %s).",
+        report["retained_rows"],
+        report["removed_rows"],
+        threshold,
+    )
+
+    return filtered.reset_index(drop=True), report
 

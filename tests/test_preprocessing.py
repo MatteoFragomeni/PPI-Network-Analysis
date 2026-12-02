@@ -5,6 +5,7 @@ import pandas as pd
 from ppi_analysis.preprocessing import (
     read_protein_list,
     preprocess_interactions,
+    filter_interactions,
 )
 
 def test_read_valid_csv(tmp_path):
@@ -260,3 +261,112 @@ def test_no_valid_interactions_raises_error():
 
     with pytest.raises(ValueError, match="No valid interactions remain"):
         preprocess_interactions(raw_data)
+
+
+
+
+def test_filter_interactions_default_threshold():
+    data = create_interaction_data()
+    data.loc[1, "combined_score"] = 650
+
+    filtered, report = filter_interactions(data)
+
+    assert len(filtered) == 2
+    assert report["input_rows"] == 3
+    assert report["retained_rows"] == 2
+    assert report["removed_rows"] == 1
+    assert report["threshold"] == 700
+
+
+def test_filter_interactions_inclusive_threshold():
+    data = pd.DataFrame(
+        {"combined_score": [699, 700, 701]}
+    )
+
+    filtered, _ = filter_interactions(data, threshold=700)
+
+    assert filtered["combined_score"].tolist() == [700, 701]
+
+
+def test_filter_interactions_custom_threshold():
+    data = pd.DataFrame(
+        {"combined_score": [400, 600, 800]}
+    )
+
+    filtered, report = filter_interactions(data, threshold=500)
+
+    assert filtered["combined_score"].tolist() == [600, 800]
+    assert report["threshold"] == 500
+
+
+def test_filter_interactions_no_rows_retained():
+    data = pd.DataFrame(
+        {"combined_score": [100, 200, 300]}
+    )
+
+    filtered, report = filter_interactions(data, threshold=700)
+
+    assert filtered.empty
+    assert report["retained_rows"] == 0
+    assert report["removed_rows"] == 3
+
+
+def test_filter_interactions_does_not_modify_original():
+    data = pd.DataFrame(
+        {"combined_score": [500, 800]}
+    )
+    original = data.copy(deep=True)
+
+    filter_interactions(data, threshold=700)
+
+    pd.testing.assert_frame_equal(data, original)
+
+
+@pytest.mark.parametrize("threshold", [-1, 1001, float("inf"), float("nan")])
+def test_filter_interactions_invalid_threshold(threshold):
+    data = pd.DataFrame(
+        {"combined_score": [500, 800]}
+    )
+
+    with pytest.raises(ValueError):
+        filter_interactions(data, threshold=threshold)
+
+
+def test_filter_interactions_non_numeric_threshold():
+    data = pd.DataFrame(
+        {"combined_score": [500, 800]}
+    )
+
+    with pytest.raises(TypeError):
+        filter_interactions(data, threshold="700")
+
+
+def test_filter_interactions_invalid_scores():
+    data = pd.DataFrame(
+        {"combined_score": [500, "invalid", 800]}
+    )
+
+    with pytest.raises(ValueError):
+        filter_interactions(data)
+
+
+def test_filter_interactions_missing_score_column():
+    data = pd.DataFrame(
+        {"protein_a": ["TP53"], "protein_b": ["MDM2"]}
+    )
+
+    with pytest.raises(ValueError):
+        filter_interactions(data)
+
+
+def test_filter_interactions_empty_dataframe():
+    data = pd.DataFrame(
+        {"combined_score": pd.Series(dtype=float)}
+    )
+
+    filtered, report = filter_interactions(data)
+
+    assert filtered.empty
+    assert report["input_rows"] == 0
+    assert report["retained_rows"] == 0
+    assert report["removed_rows"] == 0
