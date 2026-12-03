@@ -13,6 +13,7 @@ logger = logging.getLogger(__name__)
 MAPPING_COLUMNS = {
     "input_protein",
     "string_id",
+    "preferred_name",
 }
 
 INTERACTION_COLUMNS = {
@@ -20,6 +21,8 @@ INTERACTION_COLUMNS = {
     "protein_b",
     "string_id_a",
     "string_id_b",
+    "preferred_name_a",
+    "preferred_name_b",
     "combined_score",
 }
 
@@ -110,25 +113,34 @@ def build_ppi_graph(
     # Remove duplicate input identifiers while preserving their order.
     protein_ids = list(dict.fromkeys(protein.strip() for protein in protein_ids))
 
-    # Build a Gene Symbol -> STRING ID lookup.
+    # Build Gene Symbol -> STRING ID and preferred name lookups.
     string_ids = {}
+    preferred_names = {}
 
     if not mapping.empty:
         for row in mapping.itertuples(index=False):
             gene_symbol = row.input_protein
             string_id = row.string_id
+            preferred_name = row.preferred_name
 
-            if pd.isna(gene_symbol) or pd.isna(string_id):
+            if (
+                pd.isna(gene_symbol)
+                or pd.isna(string_id)
+                or pd.isna(preferred_name)
+            ):
                 raise ValueError(
-                    "Mapping table contains missing protein identifiers."
+                    "Mapping table contains missing protein identifiers "
+                    "or preferred names."
                 )
 
             gene_symbol = str(gene_symbol).strip()
             string_id = str(string_id).strip()
+            preferred_name = str(preferred_name).strip()
 
-            if not gene_symbol or not string_id:
+            if not gene_symbol or not string_id or not preferred_name:
                 raise ValueError(
-                    "Mapping table contains empty protein identifiers."
+                    "Mapping table contains empty protein identifiers "
+                    "or preferred names."
                 )
 
             if (
@@ -141,6 +153,7 @@ def build_ppi_graph(
                 )
 
             string_ids[gene_symbol] = string_id
+            preferred_names[gene_symbol] = preferred_name
 
     # Initialize an undirected graph.
     graph = nx.Graph()
@@ -148,11 +161,13 @@ def build_ppi_graph(
     # Add all original input proteins, including unmapped proteins.
     for protein in protein_ids:
         string_id = string_ids.get(protein)
+        preferred_name = preferred_names.get(protein, protein)
 
         graph.add_node(
             protein,
             gene_symbol=protein,
             string_id=string_id,
+            preferred_name=preferred_name,
             is_seed=True,
             is_mapped=string_id is not None,
         )
@@ -166,24 +181,29 @@ def build_ppi_graph(
             string_id_b = row["string_id_b"]
 
             identifiers = {
-                protein_a: string_id_a,
-                protein_b: string_id_b,
+                protein_a: (string_id_a, row["preferred_name_a"]),
+                protein_b: (string_id_b, row["preferred_name_b"]),
             }
 
-            for protein, string_id in identifiers.items():
-                if pd.isna(protein) or pd.isna(string_id):
+            for protein, (string_id, preferred_name) in identifiers.items():
+                if (
+                    pd.isna(protein)
+                    or pd.isna(string_id)
+                    or pd.isna(preferred_name)
+                ):
                     raise ValueError(
                         "Interaction table contains missing protein "
-                        "identifiers."
+                        "identifiers or preferred names."
                     )
 
                 protein = str(protein).strip()
                 string_id = str(string_id).strip()
+                preferred_name = str(preferred_name).strip()
 
-                if not protein or not string_id:
+                if not protein or not string_id or not preferred_name:
                     raise ValueError(
                         "Interaction table contains empty protein "
-                        "identifiers."
+                        "identifiers or preferred names."
                     )
 
                 if protein in graph:
@@ -199,15 +219,23 @@ def build_ppi_graph(
                         graph.nodes[protein]["string_id"] = string_id
                         graph.nodes[protein]["is_mapped"] = True
 
+                    existing_name = graph.nodes[protein]["preferred_name"]
+
+                    if existing_name != preferred_name:
+                        raise ValueError(
+                            f"Gene Symbol '{protein}' is associated with "
+                            "inconsistent STRING preferred names."
+                        )
+
                 else:
                     graph.add_node(
                         protein,
                         gene_symbol=protein,
                         string_id=string_id,
+                        preferred_name=preferred_name,
                         is_seed=False,
                         is_mapped=True,
-                    )
-
+                    )            
             # Preserve interaction metadata as edge attributes.
             edge_attributes = {}
 

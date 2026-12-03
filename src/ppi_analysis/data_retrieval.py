@@ -18,6 +18,8 @@ STRING_NETWORK_COLUMNS = [
     "protein_b",
     "string_id_a",
     "string_id_b",
+    "preferred_name_a",
+    "preferred_name_b",
     "combined_score",
     "neighborhood",
     "fusion",
@@ -476,6 +478,8 @@ def fetch_string_network(
             "protein_b": protein_b,
             "string_id_a": raw_network["stringId_A"],
             "string_id_b": raw_network["stringId_B"],
+            "preferred_name_a": raw_network["preferredName_A"],
+            "preferred_name_b": raw_network["preferredName_B"],
             "combined_score": raw_network["score"],
         }
     )

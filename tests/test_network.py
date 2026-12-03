@@ -15,6 +15,7 @@ def mapping():
         {
             "input_protein": ["TP53", "MDM2"],
             "string_id": ["9606.ENSP0001", "9606.ENSP0002"],
+            "preferred_name": ["TP53", "MDM2"],
         }
     )
 
@@ -28,6 +29,8 @@ def interactions():
             "protein_b": ["MDM2", "EGFR"],
             "string_id_a": ["9606.ENSP0001", "9606.ENSP0002"],
             "string_id_b": ["9606.ENSP0002", "9606.ENSP0003"],
+            "preferred_name_a": ["TP53", "MDM2"],
+            "preferred_name_b": ["MDM2", "EGFR"],
             "combined_score": [950, 850],
             "neighborhood": [0, 0],
             "fusion": [0, 0],
@@ -42,7 +45,7 @@ def interactions():
 
 
 def test_build_standard_graph(mapping, interactions):
-    """The graph should contain the expected nodes, edges and attributes."""
+    """The graph should contain expected nodes, edges and attributes."""
     graph = build_ppi_graph(
         ["TP53", "MDM2"],
         mapping,
@@ -60,10 +63,12 @@ def test_build_standard_graph(mapping, interactions):
 
     assert graph.nodes["TP53"]["string_id"] == "9606.ENSP0001"
     assert graph.nodes["TP53"]["gene_symbol"] == "TP53"
+    assert graph.nodes["TP53"]["preferred_name"] == "TP53"
     assert graph.nodes["TP53"]["is_seed"] is True
     assert graph.nodes["TP53"]["is_mapped"] is True
 
     assert graph.nodes["EGFR"]["string_id"] == "9606.ENSP0003"
+    assert graph.nodes["EGFR"]["preferred_name"] == "EGFR"
     assert graph.nodes["EGFR"]["is_seed"] is False
     assert graph.nodes["EGFR"]["is_mapped"] is True
 
@@ -85,6 +90,7 @@ def test_preserve_isolated_seed_protein(mapping):
     assert graph.nodes["BRCA1"]["is_seed"] is True
     assert graph.nodes["BRCA1"]["is_mapped"] is False
     assert graph.nodes["BRCA1"]["string_id"] is None
+    assert graph.nodes["BRCA1"]["preferred_name"] == "BRCA1"
 
 
 def test_preserve_unmapped_seed_protein():
@@ -93,6 +99,7 @@ def test_preserve_unmapped_seed_protein():
         {
             "input_protein": ["TP53"],
             "string_id": ["9606.ENSP0001"],
+            "preferred_name": ["TP53"],
         }
     )
 
@@ -106,6 +113,7 @@ def test_preserve_unmapped_seed_protein():
     assert graph.nodes["UNKNOWN"]["is_seed"] is True
     assert graph.nodes["UNKNOWN"]["is_mapped"] is False
     assert graph.nodes["UNKNOWN"]["string_id"] is None
+    assert graph.nodes["UNKNOWN"]["preferred_name"] == "UNKNOWN"
 
 
 def test_additional_interactor_is_not_seed(mapping, interactions):
@@ -119,6 +127,25 @@ def test_additional_interactor_is_not_seed(mapping, interactions):
     assert "EGFR" in graph
     assert graph.nodes["EGFR"]["is_seed"] is False
     assert graph.nodes["EGFR"]["is_mapped"] is True
+    assert graph.nodes["EGFR"]["preferred_name"] == "EGFR"
+
+
+def test_preserve_distinct_preferred_name(mapping):
+    """The STRING preferred name should be preserved independently."""
+    mapping = mapping.copy()
+    mapping.loc[
+        mapping["input_protein"] == "TP53",
+        "preferred_name",
+    ] = "P53"
+
+    graph = build_ppi_graph(
+        ["TP53"],
+        mapping,
+        pd.DataFrame(),
+    )
+
+    assert graph.nodes["TP53"]["gene_symbol"] == "TP53"
+    assert graph.nodes["TP53"]["preferred_name"] == "P53"
 
 
 def test_empty_interactions_return_valid_graph(mapping):
@@ -135,7 +162,7 @@ def test_empty_interactions_return_valid_graph(mapping):
 
 
 def test_empty_mapping_and_interactions_return_seed_nodes():
-    """An empty mapping and interaction table should still preserve seeds."""
+    """An empty mapping and interaction table should preserve seeds."""
     graph = build_ppi_graph(
         ["TP53", "BRCA1"],
         pd.DataFrame(),
@@ -146,6 +173,7 @@ def test_empty_mapping_and_interactions_return_seed_nodes():
     assert graph.number_of_edges() == 0
     assert graph.nodes["TP53"]["is_mapped"] is False
     assert graph.nodes["BRCA1"]["is_mapped"] is False
+    assert graph.nodes["TP53"]["preferred_name"] == "TP53"
 
 
 def test_duplicate_input_proteins_are_removed(mapping):
@@ -165,6 +193,7 @@ def test_inconsistent_mapping_raises_error():
         {
             "input_protein": ["TP53", "TP53"],
             "string_id": ["9606.ENSP0001", "9606.ENSP9999"],
+            "preferred_name": ["TP53", "TP53"],
         }
     )
 
@@ -184,11 +213,29 @@ def test_inconsistent_interaction_identifier_raises_error(mapping):
             "protein_b": ["EGFR"],
             "string_id_a": ["9606.ENSP9999"],
             "string_id_b": ["9606.ENSP0003"],
+            "preferred_name_a": ["TP53"],
+            "preferred_name_b": ["EGFR"],
             "combined_score": [900],
         }
     )
 
     with pytest.raises(ValueError, match="inconsistent STRING identifiers"):
+        build_ppi_graph(
+            ["TP53", "MDM2"],
+            mapping,
+            interactions,
+        )
+
+
+def test_inconsistent_interaction_preferred_name_raises_error(
+    mapping,
+    interactions,
+):
+    """Conflicting STRING preferred names should be rejected."""
+    interactions = interactions.copy()
+    interactions.loc[0, "preferred_name_a"] = "DIFFERENT_NAME"
+
+    with pytest.raises(ValueError, match="inconsistent STRING preferred names"):
         build_ppi_graph(
             ["TP53", "MDM2"],
             mapping,
@@ -204,6 +251,8 @@ def test_missing_evidence_scores_are_preserved_as_none(mapping):
             "protein_b": ["MDM2"],
             "string_id_a": ["9606.ENSP0001"],
             "string_id_b": ["9606.ENSP0002"],
+            "preferred_name_a": ["TP53"],
+            "preferred_name_b": ["MDM2"],
             "combined_score": [900],
             "experimental": [None],
         }
