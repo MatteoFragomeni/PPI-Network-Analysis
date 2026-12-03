@@ -26,3 +26,6 @@ htmlcov/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# External MSigDB gene sets
+data/gene_sets/msigdb/*.gmt
