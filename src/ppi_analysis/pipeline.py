@@ -14,6 +14,11 @@ from .preprocessing import (
     read_protein_list,
 )
 
+from .network import build_ppi_graph
+from .metrics import calculate_node_metrics, calculate_network_summary
+from .hubs import identify_hubs
+from .mapping import map_network_proteins
+
 logger = logging.getLogger(__name__)
 
 
@@ -116,3 +121,109 @@ def run_data_pipeline(
             "timeout": timeout,
         },
     }
+
+
+
+
+def run_analysis_pipeline(
+    protein_file: str | Path,
+    species: int = 9606,
+    network_type: str = "functional",
+    confidence_threshold: float = 700,
+    add_nodes: int = 0,
+    timeout: int = DEFAULT_TIMEOUT,
+    hub_method: str = "top_n",
+    hub_value: int | float = 10,
+) -> dict[str, Any]:
+    """Execute data retrieval, network construction and network analysis.
+
+    Parameters
+    ----------
+    protein_file : str or pathlib.Path
+        CSV or TSV file containing the input protein identifiers.
+    species : int, default=9606
+        NCBI taxonomy identifier of the organism.
+    network_type : str, default="functional"
+        STRING network type: "functional" or "physical".
+    confidence_threshold : float, default=700
+        Minimum STRING combined score required to retain an interaction.
+    add_nodes : int, default=0
+        Number of additional interactors to retrieve from STRING.
+    timeout : int, default=DEFAULT_TIMEOUT
+        HTTP request timeout in seconds.
+    hub_method : str, default="top_n"
+        Hub selection method: "top_n" or "percentile".
+    hub_value : int or float, default=10
+        Number of hubs or percentile threshold, depending on hub_method.
+
+    Returns
+    -------
+    dict
+        Data retrieval results, graph, node-level metrics,
+        network summary and hub selections.
+    """
+    logger.info("Starting complete PPI network analysis.")
+
+    # Step 1: Retrieve and preprocess PPI data.
+    data_results = run_data_pipeline(
+        protein_file=protein_file,
+        species=species,
+        network_type=network_type,
+        confidence_threshold=confidence_threshold,
+        add_nodes=add_nodes,
+        timeout=timeout,
+    )
+
+    # Step 2: Construct the undirected PPI graph.
+    graph = build_ppi_graph(
+        protein_ids=data_results["protein_ids"],
+        mapping=data_results["mapping"],
+        filtered_interactions=data_results["filtered_interactions"],
+    )
+
+    logger.info(
+        "PPI graph constructed: %d nodes and %d edges.",
+        graph.number_of_nodes(),
+        graph.number_of_edges(),
+    )
+
+    # Step 3: Map all network proteins to gene identifiers.
+    gene_mapping = map_network_proteins(
+        graph=graph,
+        species=species,
+        timeout=timeout,
+    )
+
+    # Step 4: Calculate node-level metrics.
+    metrics = calculate_node_metrics(graph)
+
+    # Step 5: Calculate global network statistics.
+    network_summary = calculate_network_summary(graph)
+
+    # Step 6: Identify candidate hub proteins.
+    hubs = identify_hubs(
+        metrics,
+        method=hub_method,
+        value=hub_value,
+    )
+
+
+
+    logger.info(
+        "Network analysis completed: %d degree hubs and "
+        "%d betweenness hubs selected.",
+        len(hubs["degree_hubs"]),
+        len(hubs["betweenness_hubs"]),
+    )
+
+    # Preserve all previous data pipeline results.
+    results = {
+        **data_results,
+        "graph": graph,
+        "gene_mapping": gene_mapping,
+        "metrics": metrics,
+        "network_summary": network_summary,
+        "hubs": hubs,
+    }
+
+    return results
