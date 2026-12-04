@@ -6,7 +6,7 @@ import ppi_analysis.pipeline as pipeline_module
 
 
 def test_analysis_pipeline_integrates_network_metrics_and_hubs(monkeypatch):
-    """Test integration of graph, mapping, network analysis and ORA."""
+    """Test integration of graph, mapping, network analysis, ORA and GSEA."""
 
     # Synthetic STRING mapping.
     mapping = pd.DataFrame(
@@ -87,8 +87,9 @@ def test_analysis_pipeline_integrates_network_metrics_and_hubs(monkeypatch):
         }
     )
 
-    # Store g:Profiler calls for later verification.
+    # Store external analysis calls for later verification.
     ora_calls = []
+    gsea_calls = []
 
     # Mock the external data pipeline.
     def mock_run_data_pipeline(**kwargs):
@@ -129,6 +130,27 @@ def test_analysis_pipeline_integrates_network_metrics_and_hubs(monkeypatch):
             }
         )
 
+    # Mock GSEA execution.
+    def mock_run_gsea(rankings, gene_set_files):
+        gsea_calls.append(
+            {
+                "rankings": rankings,
+                "gene_set_files": gene_set_files,
+            }
+        )
+
+        return {
+            f"{ranking}_{collection}": pd.DataFrame(
+                {
+                    "analysis_id": [f"{ranking}_{collection}"],
+                    "ranking_metric": [ranking],
+                    "gene_set_collection": [collection],
+                }
+            )
+            for ranking in ("degree", "betweenness")
+            for collection in ("go_bp", "go_mf", "go_cc", "pathways")
+        }
+
     monkeypatch.setattr(
         pipeline_module,
         "run_data_pipeline",
@@ -145,6 +167,12 @@ def test_analysis_pipeline_integrates_network_metrics_and_hubs(monkeypatch):
         pipeline_module,
         "run_gprofiler_enrichment",
         mock_run_gprofiler_enrichment,
+    )
+
+    monkeypatch.setattr(
+        pipeline_module,
+        "run_gsea",
+        mock_run_gsea,
     )
 
     # Execute the complete analysis pipeline.
@@ -219,11 +247,7 @@ def test_analysis_pipeline_integrates_network_metrics_and_hubs(monkeypatch):
     betweenness_call = ora_calls[1]
 
     # Each analysis must use its own hub gene list.
-    assert (
-        degree_call["query_genes"]
-        == enrichment_inputs["degree_genes"]
-    )
-
+    assert degree_call["query_genes"] == enrichment_inputs["degree_genes"]
     assert (
         betweenness_call["query_genes"]
         == enrichment_inputs["betweenness_genes"]
@@ -263,3 +287,46 @@ def test_analysis_pipeline_integrates_network_metrics_and_hubs(monkeypatch):
 
     assert len(results["ora_results"]["degree"]) == 1
     assert len(results["ora_results"]["betweenness"]) == 1
+
+    # Check GSEA integration.
+    assert len(gsea_calls) == 1
+
+    gsea_call = gsea_calls[0]
+
+    # Verify that both complete rankings are passed to GSEA.
+    assert set(gsea_call["rankings"]) == {
+        "degree",
+        "betweenness",
+    }
+
+    assert gsea_call["rankings"]["degree"].equals(
+        results["gsea_rankings"]["degree"]
+    )
+
+    assert gsea_call["rankings"]["betweenness"].equals(
+        results["gsea_rankings"]["betweenness"]
+    )
+
+    # Verify that all four GMT collections are provided.
+    expected_collections = {
+        "go_bp",
+        "go_mf",
+        "go_cc",
+        "pathways",
+    }
+
+    assert set(gsea_call["gene_set_files"]) == expected_collections
+
+    # Verify that all eight GSEA results are preserved.
+    assert len(results["gsea_results"]) == 8
+
+    expected_gsea_results = {
+        f"{ranking}_{collection}"
+        for ranking in ("degree", "betweenness")
+        for collection in expected_collections
+    }
+
+    assert set(results["gsea_results"]) == expected_gsea_results
+
+    for result in results["gsea_results"].values():
+        assert len(result) == 1
