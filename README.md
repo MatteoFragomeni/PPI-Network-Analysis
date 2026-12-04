@@ -14,7 +14,7 @@ The software provides an integrated workflow for network construction, topologic
 - **Identifier mapping:** map network proteins to gene identifiers using MyGene.info.
 - **Functional enrichment:** perform Gene Ontology (GO) and pathway Over-Representation Analysis (ORA) using g:Profiler.
 - **Gene Set Enrichment Analysis:** perform pre-ranked GSEA using GSEApy and local MSigDB gene sets.
-- **Interactive visualization:** generate interactive PPI network visualizations using PyVis.
+- **Interactive visualization:** generate interactive PPI network visualizations using PyVis and interactive network metric plots using Plotly.
 - **Automated reporting:** export analysis results and generate an HTML report.
 
 ## Project structure
@@ -73,6 +73,7 @@ PPI_network_analysis/
 | SciPy | Statistical operations |
 | GSEApy | Pre-ranked Gene Set Enrichment Analysis |
 | PyVis | Interactive network visualization |
+| Plotly | Interactive network metric plots |
 | pytest | Automated testing |
 
 ## Installation
@@ -248,13 +249,22 @@ GSEA rankings are based on network centrality, not gene expression. Therefore, t
 
 ### 8. Visualization and reporting
 
-The software generates:
+The software generates interactive visualizations and an automatically generated HTML report.
 
-- An interactive PPI network using PyVis.
-- An HTML report summarizing the analysis.
-- Structured CSV and JSON files containing intermediate and final results.
-- A GraphML representation of the network.
+**Interactive visualizations include:**
 
+- PPI network visualization using PyVis.
+- Degree distribution using Plotly.
+- Betweenness centrality distribution using Plotly.
+- Clustering coefficient distribution using Plotly.
+- Degree-based hub ranking using Plotly.
+- Betweenness-based hub ranking using Plotly.
+
+The HTML report integrates the visualizations into their corresponding analytical sections and provides a navigable side index.
+
+All visualizations are exported as standalone HTML files. Plotly JavaScript assets are shared within the visualization directory to reduce file duplication and support local viewing.
+
+Additional outputs include structured CSV and JSON files and a GraphML representation of the network.
 ## Output
 
 Each execution creates a separate timestamped directory inside the selected output directory.
@@ -269,11 +279,11 @@ The generated results include:
 | `hubs/` | Degree- and betweenness-based hub rankings |
 | `mapping/` | Protein-to-gene mapping results |
 | `enrichment/` | ORA, GSEA and enrichment statistics |
-| `visualization/` | Interactive network HTML |
+| `visualization/` | Interactive PPI network, Plotly metric distributions, hub ranking plots and shared Plotly JavaScript assets |
 | `analysis_metadata.json` | Analysis parameters and metadata |
 | `report.html` | Main HTML analysis report |
 
-The HTML report provides a consolidated view of the network, hub rankings, identifier mapping and functional enrichment results.
+The HTML report includes a side navigation index for accessing the main analytical sections. Interactive plots are embedded in their corresponding sections and can also be opened independently from the visualization directory.
 
 ## Examples
 
