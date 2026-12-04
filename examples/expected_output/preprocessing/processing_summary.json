@@ -1,0 +1,23 @@
+{
+    "mapping": {
+        "input_proteins": 50,
+        "mapped_proteins": 50,
+        "unmapped_proteins": 0,
+        "retrieved_interactions": 877
+    },
+    "preprocessing": {
+        "input_rows": 877,
+        "invalid_identifiers": 0,
+        "invalid_scores": 0,
+        "self_interactions": 0,
+        "duplicate_rows_removed": 0,
+        "evidence_rows_preserved": 877,
+        "output_rows": 877
+    },
+    "filtering": {
+        "input_rows": 877,
+        "retained_rows": 330,
+        "removed_rows": 547,
+        "threshold": 700.0
+    }
+}

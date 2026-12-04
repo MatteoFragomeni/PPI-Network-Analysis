@@ -1,0 +1,66 @@
+{
+    "analysis_id": "analysis_20261204_130914",
+    "analysis_timestamp": "2026-12-04T13:09:14+01:00",
+    "reporting_version": "1.0",
+    "parameters": {
+        "species": 9606,
+        "network_type": "functional",
+        "confidence_threshold": 700.0,
+        "add_nodes": 0,
+        "timeout": 30
+    },
+    "network_summary": {
+        "number_of_nodes": 50,
+        "number_of_edges": 330,
+        "density": 0.2693877551020408,
+        "average_degree": 13.2,
+        "average_clustering": 0.7251178636676262,
+        "number_of_connected_components": 1,
+        "largest_component_size": 50,
+        "number_of_isolated_nodes": 0
+    },
+    "statistics": {
+        "input_proteins": 50,
+        "string_mapping_rows": 50,
+        "unmapped_proteins": 0,
+        "network_proteins": 50,
+        "network_interactions": 330,
+        "gene_mapping_rows": 50,
+        "ora_degree_results": 2603,
+        "ora_betweenness_results": 2848
+    },
+    "gene_set_files": [
+        "c5.go.bp.v2026.2.Hs.symbols.gmt",
+        "c5.go.mf.v2026.2.Hs.symbols.gmt",
+        "c5.go.cc.v2026.2.Hs.symbols.gmt",
+        "c2.cp.v2026.2.Hs.symbols.gmt"
+    ],
+    "generated_files": [
+        "enrichment\\enrichment_inputs.json",
+        "enrichment\\gsea_betweenness.csv",
+        "enrichment\\gsea_betweenness_go_bp.csv",
+        "enrichment\\gsea_betweenness_go_cc.csv",
+        "enrichment\\gsea_betweenness_go_mf.csv",
+        "enrichment\\gsea_betweenness_pathways.csv",
+        "enrichment\\gsea_degree.csv",
+        "enrichment\\gsea_degree_go_bp.csv",
+        "enrichment\\gsea_degree_go_cc.csv",
+        "enrichment\\gsea_degree_go_mf.csv",
+        "enrichment\\gsea_degree_pathways.csv",
+        "enrichment\\gsea_statistics.json",
+        "enrichment\\ora_betweenness.csv",
+        "enrichment\\ora_degree.csv",
+        "hubs\\betweenness_hubs.csv",
+        "hubs\\degree_hubs.csv",
+        "input\\input_proteins.csv",
+        "input\\string_mapping.csv",
+        "input\\unmapped_proteins.csv",
+        "mapping\\gene_mapping.csv",
+        "network\\edge_data.csv",
+        "network\\network_summary.json",
+        "network\\node_metrics.csv",
+        "network\\ppi_network.graphml",
+        "preprocessing\\processing_summary.json",
+        "visualization\\network.html"
+    ]
+}

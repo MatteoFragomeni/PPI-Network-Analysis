@@ -1,0 +1,3999 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d13" for="edge" attr.name="duplicate_count" attr.type="long" />
+  <key id="d12" for="edge" attr.name="textmining" attr.type="long" />
+  <key id="d11" for="edge" attr.name="database" attr.type="long" />
+  <key id="d10" for="edge" attr.name="experimental" attr.type="long" />
+  <key id="d9" for="edge" attr.name="coexpression" attr.type="long" />
+  <key id="d8" for="edge" attr.name="phylogenetic_profile" attr.type="long" />
+  <key id="d7" for="edge" attr.name="fusion" attr.type="long" />
+  <key id="d6" for="edge" attr.name="neighborhood" attr.type="long" />
+  <key id="d5" for="edge" attr.name="combined_score" attr.type="long" />
+  <key id="d4" for="node" attr.name="is_mapped" attr.type="boolean" />
+  <key id="d3" for="node" attr.name="is_seed" attr.type="boolean" />
+  <key id="d2" for="node" attr.name="preferred_name" attr.type="string" />
+  <key id="d1" for="node" attr.name="string_id" attr.type="string" />
+  <key id="d0" for="node" attr.name="gene_symbol" attr.type="string" />
+  <graph edgedefault="undirected">
+    <node id="AKT1">
+      <data key="d0">AKT1</data>
+      <data key="d1">9606.ENSP00000451828</data>
+      <data key="d2">AKT1</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="AKT2">
+      <data key="d0">AKT2</data>
+      <data key="d1">9606.ENSP00000375892</data>
+      <data key="d2">AKT2</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="AKT3">
+      <data key="d0">AKT3</data>
+      <data key="d1">9606.ENSP00000500582</data>
+      <data key="d2">AKT3</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="BTC">
+      <data key="d0">BTC</data>
+      <data key="d1">9606.ENSP00000379092</data>
+      <data key="d2">BTC</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="CDC37">
+      <data key="d0">CDC37</data>
+      <data key="d1">9606.ENSP00000222005</data>
+      <data key="d2">CDC37</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="CUL5">
+      <data key="d0">CUL5</data>
+      <data key="d1">9606.ENSP00000376808</data>
+      <data key="d2">CUL5</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="DIAPH1">
+      <data key="d0">DIAPH1</data>
+      <data key="d1">9606.ENSP00000373706</data>
+      <data key="d2">DIAPH1</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="EGF">
+      <data key="d0">EGF</data>
+      <data key="d1">9606.ENSP00000265171</data>
+      <data key="d2">EGF</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="EGFR">
+      <data key="d0">EGFR</data>
+      <data key="d1">9606.ENSP00000275493</data>
+      <data key="d2">EGFR</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="ERBB2">
+      <data key="d0">ERBB2</data>
+      <data key="d1">9606.ENSP00000269571</data>
+      <data key="d2">ERBB2</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="ERBB3">
+      <data key="d0">ERBB3</data>
+      <data key="d1">9606.ENSP00000267101</data>
+      <data key="d2">ERBB3</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="ERBB4">
+      <data key="d0">ERBB4</data>
+      <data key="d1">9606.ENSP00000342235</data>
+      <data key="d2">ERBB4</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="ERBIN">
+      <data key="d0">ERBIN</data>
+      <data key="d1">9606.ENSP00000426632</data>
+      <data key="d2">ERBIN</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="EREG">
+      <data key="d0">EREG</data>
+      <data key="d1">9606.ENSP00000244869</data>
+      <data key="d2">EREG</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="FYN">
+      <data key="d0">FYN</data>
+      <data key="d1">9606.ENSP00000346671</data>
+      <data key="d2">FYN</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="GAB1">
+      <data key="d0">GAB1</data>
+      <data key="d1">9606.ENSP00000262995</data>
+      <data key="d2">GAB1</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="GRB2">
+      <data key="d0">GRB2</data>
+      <data key="d1">9606.ENSP00000376345</data>
+      <data key="d2">GRB2</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="GRB7">
+      <data key="d0">GRB7</data>
+      <data key="d1">9606.ENSP00000403459</data>
+      <data key="d2">GRB7</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="HBEGF">
+      <data key="d0">HBEGF</data>
+      <data key="d1">9606.ENSP00000230990</data>
+      <data key="d2">HBEGF</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="HRAS">
+      <data key="d0">HRAS</data>
+      <data key="d1">9606.ENSP00000407586</data>
+      <data key="d2">HRAS</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="HSP90AA1">
+      <data key="d0">HSP90AA1</data>
+      <data key="d1">9606.ENSP00000335153</data>
+      <data key="d2">HSP90AA1</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="KRAS">
+      <data key="d0">KRAS</data>
+      <data key="d1">9606.ENSP00000256078</data>
+      <data key="d2">KRAS</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="MATK">
+      <data key="d0">MATK</data>
+      <data key="d1">9606.ENSP00000378485</data>
+      <data key="d2">MATK</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="MEMO1">
+      <data key="d0">MEMO1</data>
+      <data key="d1">9606.ENSP00000295065</data>
+      <data key="d2">MEMO1</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="NRAS">
+      <data key="d0">NRAS</data>
+      <data key="d1">9606.ENSP00000358548</data>
+      <data key="d2">NRAS</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="NRG1">
+      <data key="d0">NRG1</data>
+      <data key="d1">9606.ENSP00000287842</data>
+      <data key="d2">NRG1</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="NRG2">
+      <data key="d0">NRG2</data>
+      <data key="d1">9606.ENSP00000354910</data>
+      <data key="d2">NRG2</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="NRG3">
+      <data key="d0">NRG3</data>
+      <data key="d1">9606.ENSP00000361214</data>
+      <data key="d2">NRG3</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="NRG4">
+      <data key="d0">NRG4</data>
+      <data key="d1">9606.ENSP00000378367</data>
+      <data key="d2">NRG4</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="PIK3CA">
+      <data key="d0">PIK3CA</data>
+      <data key="d1">9606.ENSP00000263967</data>
+      <data key="d2">PIK3CA</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="PIK3R1">
+      <data key="d0">PIK3R1</data>
+      <data key="d1">9606.ENSP00000428056</data>
+      <data key="d2">PIK3R1</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="PLCG1">
+      <data key="d0">PLCG1</data>
+      <data key="d1">9606.ENSP00000244007</data>
+      <data key="d2">PLCG1</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="PRKCA">
+      <data key="d0">PRKCA</data>
+      <data key="d1">9606.ENSP00000408695</data>
+      <data key="d2">PRKCA</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="PRKCD">
+      <data key="d0">PRKCD</data>
+      <data key="d1">9606.ENSP00000331602</data>
+      <data key="d2">PRKCD</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="PRKCE">
+      <data key="d0">PRKCE</data>
+      <data key="d1">9606.ENSP00000306124</data>
+      <data key="d2">PRKCE</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="PTK6">
+      <data key="d0">PTK6</data>
+      <data key="d1">9606.ENSP00000442460</data>
+      <data key="d2">PTK6</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="PTPN12">
+      <data key="d0">PTPN12</data>
+      <data key="d1">9606.ENSP00000248594</data>
+      <data key="d2">PTPN12</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="PTPN18">
+      <data key="d0">PTPN18</data>
+      <data key="d1">9606.ENSP00000175756</data>
+      <data key="d2">PTPN18</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="RHOA">
+      <data key="d0">RHOA</data>
+      <data key="d1">9606.ENSP00000400175</data>
+      <data key="d2">RHOA</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="RNF41">
+      <data key="d0">RNF41</data>
+      <data key="d1">9606.ENSP00000342755</data>
+      <data key="d2">RNF41</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="RPS27A">
+      <data key="d0">RPS27A</data>
+      <data key="d1">9606.ENSP00000272317</data>
+      <data key="d2">RPS27A</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="SHC1">
+      <data key="d0">SHC1</data>
+      <data key="d1">9606.ENSP00000401303</data>
+      <data key="d2">SHC1</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="SOS1">
+      <data key="d0">SOS1</data>
+      <data key="d1">9606.ENSP00000384675</data>
+      <data key="d2">SOS1</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="SRC">
+      <data key="d0">SRC</data>
+      <data key="d1">9606.ENSP00000362680</data>
+      <data key="d2">SRC</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="STUB1">
+      <data key="d0">STUB1</data>
+      <data key="d1">9606.ENSP00000219548</data>
+      <data key="d2">STUB1</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="UBA52">
+      <data key="d0">UBA52</data>
+      <data key="d1">9606.ENSP00000388107</data>
+      <data key="d2">UBA52</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="UBB">
+      <data key="d0">UBB</data>
+      <data key="d1">9606.ENSP00000478771</data>
+      <data key="d2">UBB</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="UBC">
+      <data key="d0">UBC</data>
+      <data key="d1">9606.ENSP00000441543</data>
+      <data key="d2">UBC</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="USP8">
+      <data key="d0">USP8</data>
+      <data key="d1">9606.ENSP00000379721</data>
+      <data key="d2">USP8</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <node id="YES1">
+      <data key="d0">YES1</data>
+      <data key="d1">9606.ENSP00000462468</data>
+      <data key="d2">YES1</data>
+      <data key="d3">True</data>
+      <data key="d4">True</data>
+    </node>
+    <edge source="AKT1" target="AKT2">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">50</data>
+      <data key="d9">869</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">495</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="AKT3">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">50</data>
+      <data key="d9">667</data>
+      <data key="d10">978</data>
+      <data key="d11">900</data>
+      <data key="d12">200</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="CDC37">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">182</data>
+      <data key="d10">991</data>
+      <data key="d11">900</data>
+      <data key="d12">449</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="EGF">
+      <data key="d5">924</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">0</data>
+      <data key="d12">924</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="EGFR">
+      <data key="d5">988</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">59</data>
+      <data key="d10">944</data>
+      <data key="d11">0</data>
+      <data key="d12">803</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="ERBB2">
+      <data key="d5">831</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">464</data>
+      <data key="d11">0</data>
+      <data key="d12">688</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="ERBB3">
+      <data key="d5">938</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">60</data>
+      <data key="d10">662</data>
+      <data key="d11">0</data>
+      <data key="d12">822</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="FYN">
+      <data key="d5">781</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">161</data>
+      <data key="d9">79</data>
+      <data key="d10">104</data>
+      <data key="d11">500</data>
+      <data key="d12">467</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="GRB2">
+      <data key="d5">824</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">69</data>
+      <data key="d10">0</data>
+      <data key="d11">0</data>
+      <data key="d12">819</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="HRAS">
+      <data key="d5">838</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">76</data>
+      <data key="d10">152</data>
+      <data key="d11">0</data>
+      <data key="d12">811</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="HSP90AA1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">65</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">789</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="KRAS">
+      <data key="d5">902</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">60</data>
+      <data key="d10">296</data>
+      <data key="d11">0</data>
+      <data key="d12">864</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="NRAS">
+      <data key="d5">817</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">281</data>
+      <data key="d11">0</data>
+      <data key="d12">747</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="PIK3CA">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">984</data>
+      <data key="d11">650</data>
+      <data key="d12">982</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="PIK3R1">
+      <data key="d5">993</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">74</data>
+      <data key="d10">884</data>
+      <data key="d11">650</data>
+      <data key="d12">850</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="PLCG1">
+      <data key="d5">830</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">456</data>
+      <data key="d11">0</data>
+      <data key="d12">691</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="PTK6">
+      <data key="d5">967</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">130</data>
+      <data key="d9">0</data>
+      <data key="d10">471</data>
+      <data key="d11">900</data>
+      <data key="d12">381</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="RHOA">
+      <data key="d5">904</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">276</data>
+      <data key="d11">0</data>
+      <data key="d12">869</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="RPS27A">
+      <data key="d5">761</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">63</data>
+      <data key="d10">700</data>
+      <data key="d11">0</data>
+      <data key="d12">221</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="SHC1">
+      <data key="d5">819</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">296</data>
+      <data key="d11">0</data>
+      <data key="d12">745</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="SOS1">
+      <data key="d5">735</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">88</data>
+      <data key="d10">46</data>
+      <data key="d11">0</data>
+      <data key="d12">720</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="SRC">
+      <data key="d5">990</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">171</data>
+      <data key="d9">100</data>
+      <data key="d10">906</data>
+      <data key="d11">500</data>
+      <data key="d12">780</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="STUB1">
+      <data key="d5">904</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">94</data>
+      <data key="d10">806</data>
+      <data key="d11">0</data>
+      <data key="d12">501</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT1" target="USP8">
+      <data key="d5">753</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">67</data>
+      <data key="d10">457</data>
+      <data key="d11">400</data>
+      <data key="d12">286</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT2" target="AKT3">
+      <data key="d5">996</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">51</data>
+      <data key="d9">633</data>
+      <data key="d10">804</data>
+      <data key="d11">900</data>
+      <data key="d12">546</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT2" target="CDC37">
+      <data key="d5">951</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">110</data>
+      <data key="d10">458</data>
+      <data key="d11">900</data>
+      <data key="d12">110</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT2" target="HSP90AA1">
+      <data key="d5">935</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">60</data>
+      <data key="d10">108</data>
+      <data key="d11">900</data>
+      <data key="d12">326</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT2" target="PIK3CA">
+      <data key="d5">983</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">78</data>
+      <data key="d10">810</data>
+      <data key="d11">650</data>
+      <data key="d12">766</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT2" target="PIK3R1">
+      <data key="d5">969</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">83</data>
+      <data key="d10">789</data>
+      <data key="d11">650</data>
+      <data key="d12">598</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT2" target="SRC">
+      <data key="d5">895</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">175</data>
+      <data key="d9">78</data>
+      <data key="d10">686</data>
+      <data key="d11">500</data>
+      <data key="d12">258</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT3" target="CDC37">
+      <data key="d5">983</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">83</data>
+      <data key="d10">827</data>
+      <data key="d11">900</data>
+      <data key="d12">93</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT3" target="HSP90AA1">
+      <data key="d5">962</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">536</data>
+      <data key="d11">900</data>
+      <data key="d12">247</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT3" target="PIK3CA">
+      <data key="d5">984</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">158</data>
+      <data key="d10">810</data>
+      <data key="d11">650</data>
+      <data key="d12">750</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT3" target="PIK3R1">
+      <data key="d5">968</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">83</data>
+      <data key="d10">789</data>
+      <data key="d11">650</data>
+      <data key="d12">595</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="AKT3" target="SRC">
+      <data key="d5">884</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">168</data>
+      <data key="d9">75</data>
+      <data key="d10">686</data>
+      <data key="d11">500</data>
+      <data key="d12">190</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="BTC" target="EGF">
+      <data key="d5">893</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">829</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="BTC" target="EGFR">
+      <data key="d5">998</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">81</data>
+      <data key="d10">954</data>
+      <data key="d11">900</data>
+      <data key="d12">743</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="BTC" target="ERBB2">
+      <data key="d5">945</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">800</data>
+      <data key="d11">400</data>
+      <data key="d12">584</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="BTC" target="ERBB3">
+      <data key="d5">823</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">707</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="BTC" target="ERBB4">
+      <data key="d5">997</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">62</data>
+      <data key="d10">900</data>
+      <data key="d11">900</data>
+      <data key="d12">718</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="BTC" target="EREG">
+      <data key="d5">735</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">578</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="BTC" target="HBEGF">
+      <data key="d5">893</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">830</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="BTC" target="NRG1">
+      <data key="d5">850</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">761</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="BTC" target="NRG2">
+      <data key="d5">780</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">59</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">643</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="BTC" target="NRG3">
+      <data key="d5">735</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">62</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">568</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="BTC" target="NRG4">
+      <data key="d5">767</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">66</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">619</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="CDC37" target="EGFR">
+      <data key="d5">976</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">60</data>
+      <data key="d10">931</data>
+      <data key="d11">500</data>
+      <data key="d12">356</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="CDC37" target="ERBB2">
+      <data key="d5">795</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">372</data>
+      <data key="d11">500</data>
+      <data key="d12">401</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="CDC37" target="FYN">
+      <data key="d5">814</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">62</data>
+      <data key="d10">787</data>
+      <data key="d11">0</data>
+      <data key="d12">145</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="CDC37" target="HSP90AA1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">132</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">969</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="CDC37" target="SRC">
+      <data key="d5">913</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">73</data>
+      <data key="d10">850</data>
+      <data key="d11">0</data>
+      <data key="d12">429</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="CDC37" target="STUB1">
+      <data key="d5">956</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">127</data>
+      <data key="d10">136</data>
+      <data key="d11">900</data>
+      <data key="d12">492</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="CUL5" target="ERBB2">
+      <data key="d5">804</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">456</data>
+      <data key="d11">400</data>
+      <data key="d12">449</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="CUL5" target="HSP90AA1">
+      <data key="d5">793</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">70</data>
+      <data key="d10">510</data>
+      <data key="d11">400</data>
+      <data key="d12">333</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="CUL5" target="RPS27A">
+      <data key="d5">905</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">73</data>
+      <data key="d10">800</data>
+      <data key="d11">500</data>
+      <data key="d12">105</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="CUL5" target="UBA52">
+      <data key="d5">898</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">800</data>
+      <data key="d11">500</data>
+      <data key="d12">68</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="CUL5" target="UBB">
+      <data key="d5">901</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">47</data>
+      <data key="d10">800</data>
+      <data key="d11">500</data>
+      <data key="d12">91</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="CUL5" target="UBC">
+      <data key="d5">905</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">47</data>
+      <data key="d10">800</data>
+      <data key="d11">500</data>
+      <data key="d12">128</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="DIAPH1" target="EGFR">
+      <data key="d5">718</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">374</data>
+      <data key="d11">500</data>
+      <data key="d12">173</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="DIAPH1" target="RHOA">
+      <data key="d5">995</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">101</data>
+      <data key="d10">910</data>
+      <data key="d11">900</data>
+      <data key="d12">543</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="EGFR">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">123</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">957</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="ERBB2">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">123</data>
+      <data key="d10">921</data>
+      <data key="d11">900</data>
+      <data key="d12">905</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="ERBB3">
+      <data key="d5">992</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">123</data>
+      <data key="d10">456</data>
+      <data key="d11">900</data>
+      <data key="d12">854</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="ERBB4">
+      <data key="d5">944</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">149</data>
+      <data key="d10">0</data>
+      <data key="d11">650</data>
+      <data key="d12">829</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="EREG">
+      <data key="d5">891</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">622</data>
+      <data key="d11">400</data>
+      <data key="d12">559</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="GAB1">
+      <data key="d5">734</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">59</data>
+      <data key="d10">46</data>
+      <data key="d11">400</data>
+      <data key="d12">566</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="GRB2">
+      <data key="d5">889</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">824</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="HBEGF">
+      <data key="d5">919</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">871</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="HRAS">
+      <data key="d5">786</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">500</data>
+      <data key="d12">591</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="HSP90AA1">
+      <data key="d5">757</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">500</data>
+      <data key="d12">535</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="KRAS">
+      <data key="d5">851</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">500</data>
+      <data key="d12">715</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="NRAS">
+      <data key="d5">738</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">500</data>
+      <data key="d12">499</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="NRG1">
+      <data key="d5">956</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">623</data>
+      <data key="d11">400</data>
+      <data key="d12">822</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="NRG2">
+      <data key="d5">812</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">44</data>
+      <data key="d11">400</data>
+      <data key="d12">699</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="NRG3">
+      <data key="d5">777</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">644</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="NRG4">
+      <data key="d5">795</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">673</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="PIK3CA">
+      <data key="d5">916</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">867</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="PIK3R1">
+      <data key="d5">819</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">61</data>
+      <data key="d10">457</data>
+      <data key="d11">400</data>
+      <data key="d12">480</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="PLCG1">
+      <data key="d5">735</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">500</data>
+      <data key="d12">493</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="PTK6">
+      <data key="d5">767</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">500</data>
+      <data key="d12">555</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="PTPN12">
+      <data key="d5">801</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">750</data>
+      <data key="d12">238</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="RHOA">
+      <data key="d5">803</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">500</data>
+      <data key="d12">623</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="SHC1">
+      <data key="d5">865</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">457</data>
+      <data key="d11">400</data>
+      <data key="d12">621</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGF" target="SRC">
+      <data key="d5">913</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">861</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="ERBB2">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">64</data>
+      <data key="d9">120</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">762</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="ERBB3">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">61</data>
+      <data key="d9">62</data>
+      <data key="d10">999</data>
+      <data key="d11">800</data>
+      <data key="d12">733</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="ERBB4">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">51</data>
+      <data key="d9">130</data>
+      <data key="d10">999</data>
+      <data key="d11">400</data>
+      <data key="d12">543</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="ERBIN">
+      <data key="d5">706</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">102</data>
+      <data key="d10">107</data>
+      <data key="d11">500</data>
+      <data key="d12">355</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="EREG">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">987</data>
+      <data key="d11">900</data>
+      <data key="d12">796</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="GAB1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">61</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">559</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="GRB2">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">846</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="GRB7">
+      <data key="d5">878</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">693</data>
+      <data key="d11">0</data>
+      <data key="d12">606</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="HBEGF">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">883</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="HRAS">
+      <data key="d5">992</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">601</data>
+      <data key="d11">900</data>
+      <data key="d12">831</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="HSP90AA1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">64</data>
+      <data key="d10">999</data>
+      <data key="d11">500</data>
+      <data key="d12">722</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="KRAS">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">897</data>
+      <data key="d11">900</data>
+      <data key="d12">917</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="MATK">
+      <data key="d5">722</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">457</data>
+      <data key="d11">500</data>
+      <data key="d12">60</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="NRAS">
+      <data key="d5">992</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">469</data>
+      <data key="d11">900</data>
+      <data key="d12">870</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="NRG1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">971</data>
+      <data key="d11">900</data>
+      <data key="d12">849</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="NRG2">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">969</data>
+      <data key="d11">900</data>
+      <data key="d12">754</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="NRG3">
+      <data key="d5">993</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">59</data>
+      <data key="d10">969</data>
+      <data key="d11">400</data>
+      <data key="d12">665</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="NRG4">
+      <data key="d5">993</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">969</data>
+      <data key="d11">400</data>
+      <data key="d12">703</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="PIK3CA">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">57</data>
+      <data key="d10">997</data>
+      <data key="d11">900</data>
+      <data key="d12">930</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="PIK3R1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">62</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">636</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="PLCG1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">58</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">565</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="PRKCA">
+      <data key="d5">996</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">70</data>
+      <data key="d10">995</data>
+      <data key="d11">0</data>
+      <data key="d12">263</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="PRKCE">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">60</data>
+      <data key="d10">999</data>
+      <data key="d11">0</data>
+      <data key="d12">277</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="PTK6">
+      <data key="d5">959</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">910</data>
+      <data key="d11">500</data>
+      <data key="d12">166</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="PTPN12">
+      <data key="d5">997</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">43</data>
+      <data key="d10">985</data>
+      <data key="d11">750</data>
+      <data key="d12">314</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="PTPN18">
+      <data key="d5">956</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">907</data>
+      <data key="d11">500</data>
+      <data key="d12">137</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="RHOA">
+      <data key="d5">924</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">64</data>
+      <data key="d10">633</data>
+      <data key="d11">500</data>
+      <data key="d12">611</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="RNF41">
+      <data key="d5">743</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">650</data>
+      <data key="d12">297</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="RPS27A">
+      <data key="d5">902</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">62</data>
+      <data key="d10">777</data>
+      <data key="d11">500</data>
+      <data key="d12">178</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="SHC1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">662</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="SOS1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">59</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">807</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="SRC">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">794</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="STUB1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">60</data>
+      <data key="d10">999</data>
+      <data key="d11">0</data>
+      <data key="d12">421</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="UBC">
+      <data key="d5">951</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">883</data>
+      <data key="d11">500</data>
+      <data key="d12">241</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="USP8">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">468</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EGFR" target="YES1">
+      <data key="d5">939</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">83</data>
+      <data key="d10">883</data>
+      <data key="d11">400</data>
+      <data key="d12">173</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="ERBB3">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">81</data>
+      <data key="d9">131</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">831</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="ERBB4">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">55</data>
+      <data key="d9">861</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">772</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="ERBIN">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">106</data>
+      <data key="d10">999</data>
+      <data key="d11">800</data>
+      <data key="d12">641</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="EREG">
+      <data key="d5">993</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">961</data>
+      <data key="d11">650</data>
+      <data key="d12">583</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="FYN">
+      <data key="d5">792</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">622</data>
+      <data key="d11">400</data>
+      <data key="d12">160</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="GAB1">
+      <data key="d5">957</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">67</data>
+      <data key="d10">457</data>
+      <data key="d11">900</data>
+      <data key="d12">261</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="GRB2">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">659</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="GRB7">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">48</data>
+      <data key="d8">0</data>
+      <data key="d9">410</data>
+      <data key="d10">999</data>
+      <data key="d11">500</data>
+      <data key="d12">661</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="HBEGF">
+      <data key="d5">730</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">570</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="HRAS">
+      <data key="d5">918</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">444</data>
+      <data key="d11">500</data>
+      <data key="d12">732</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="HSP90AA1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">999</data>
+      <data key="d11">500</data>
+      <data key="d12">774</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="KRAS">
+      <data key="d5">964</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">184</data>
+      <data key="d11">500</data>
+      <data key="d12">920</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="MATK">
+      <data key="d5">946</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">55</data>
+      <data key="d10">892</data>
+      <data key="d11">500</data>
+      <data key="d12">68</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="MEMO1">
+      <data key="d5">840</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">456</data>
+      <data key="d11">500</data>
+      <data key="d12">461</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="NRAS">
+      <data key="d5">888</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">124</data>
+      <data key="d11">500</data>
+      <data key="d12">765</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="NRG1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">969</data>
+      <data key="d11">900</data>
+      <data key="d12">896</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="NRG2">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">969</data>
+      <data key="d11">900</data>
+      <data key="d12">717</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="NRG3">
+      <data key="d5">992</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">969</data>
+      <data key="d11">400</data>
+      <data key="d12">634</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="NRG4">
+      <data key="d5">992</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">969</data>
+      <data key="d11">400</data>
+      <data key="d12">611</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="PIK3CA">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">920</data>
+      <data key="d11">900</data>
+      <data key="d12">924</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="PIK3R1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">587</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="PLCG1">
+      <data key="d5">996</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">67</data>
+      <data key="d10">945</data>
+      <data key="d11">900</data>
+      <data key="d12">438</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="PTK6">
+      <data key="d5">925</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">829</data>
+      <data key="d11">500</data>
+      <data key="d12">168</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="PTPN12">
+      <data key="d5">942</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">657</data>
+      <data key="d11">750</data>
+      <data key="d12">381</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="PTPN18">
+      <data key="d5">919</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">794</data>
+      <data key="d11">500</data>
+      <data key="d12">279</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="RHOA">
+      <data key="d5">763</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">500</data>
+      <data key="d12">546</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="RPS27A">
+      <data key="d5">745</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">456</data>
+      <data key="d11">500</data>
+      <data key="d12">138</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="SHC1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">692</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="SRC">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">579</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB2" target="STUB1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">999</data>
+      <data key="d11">400</data>
+      <data key="d12">541</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB3" target="ERBB4">
+      <data key="d5">997</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">61</data>
+      <data key="d9">75</data>
+      <data key="d10">905</data>
+      <data key="d11">900</data>
+      <data key="d12">742</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB3" target="EREG">
+      <data key="d5">994</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">961</data>
+      <data key="d11">650</data>
+      <data key="d12">659</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB3" target="GAB1">
+      <data key="d5">931</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">67</data>
+      <data key="d10">0</data>
+      <data key="d11">900</data>
+      <data key="d12">329</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB3" target="GRB2">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">641</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB3" target="GRB7">
+      <data key="d5">976</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">159</data>
+      <data key="d10">918</data>
+      <data key="d11">500</data>
+      <data key="d12">400</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB3" target="HBEGF">
+      <data key="d5">764</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">624</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB3" target="HRAS">
+      <data key="d5">774</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">47</data>
+      <data key="d10">124</data>
+      <data key="d11">500</data>
+      <data key="d12">524</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB3" target="HSP90AA1">
+      <data key="d5">765</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">238</data>
+      <data key="d11">500</data>
+      <data key="d12">435</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB3" target="KRAS">
+      <data key="d5">867</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">47</data>
+      <data key="d10">124</data>
+      <data key="d11">500</data>
+      <data key="d12">720</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB3" target="NRAS">
+      <data key="d5">817</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">47</data>
+      <data key="d10">124</data>
+      <data key="d11">500</data>
+      <data key="d12">614</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB3" target="NRG1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">63</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">939</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB3" target="NRG2">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">969</data>
+      <data key="d11">900</data>
+      <data key="d12">903</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB3" target="NRG3">
+      <data key="d5">997</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">969</data>
+      <data key="d11">400</data>
+      <data key="d12">861</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB3" target="NRG4">
+      <data key="d5">997</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">969</data>
+      <data key="d11">400</data>
+      <data key="d12">853</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB3" target="PIK3CA">
+      <data key="d5">998</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">920</data>
+      <data key="d11">900</data>
+      <data key="d12">773</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB3" target="PIK3R1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">449</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB3" target="PLCG1">
+      <data key="d5">970</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">556</data>
+      <data key="d11">900</data>
+      <data key="d12">388</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB3" target="PTK6">
+      <data key="d5">920</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">828</data>
+      <data key="d11">500</data>
+      <data key="d12">120</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB3" target="RNF41">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">998</data>
+      <data key="d11">900</data>
+      <data key="d12">497</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB3" target="SHC1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">547</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB3" target="SRC">
+      <data key="d5">964</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">47</data>
+      <data key="d10">556</data>
+      <data key="d11">900</data>
+      <data key="d12">256</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB4" target="EREG">
+      <data key="d5">998</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">961</data>
+      <data key="d11">900</data>
+      <data key="d12">673</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB4" target="GRB2">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">579</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB4" target="HBEGF">
+      <data key="d5">997</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">908</data>
+      <data key="d11">900</data>
+      <data key="d12">702</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB4" target="HRAS">
+      <data key="d5">806</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">47</data>
+      <data key="d10">124</data>
+      <data key="d11">500</data>
+      <data key="d12">591</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB4" target="HSP90AA1">
+      <data key="d5">865</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">640</data>
+      <data key="d11">500</data>
+      <data key="d12">314</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB4" target="KRAS">
+      <data key="d5">845</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">47</data>
+      <data key="d10">124</data>
+      <data key="d11">500</data>
+      <data key="d12">673</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB4" target="NRAS">
+      <data key="d5">830</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">47</data>
+      <data key="d10">124</data>
+      <data key="d11">500</data>
+      <data key="d12">642</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB4" target="NRG1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">992</data>
+      <data key="d11">900</data>
+      <data key="d12">955</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB4" target="NRG2">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">969</data>
+      <data key="d11">900</data>
+      <data key="d12">900</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB4" target="NRG3">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">95</data>
+      <data key="d10">969</data>
+      <data key="d11">900</data>
+      <data key="d12">878</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB4" target="NRG4">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">969</data>
+      <data key="d11">900</data>
+      <data key="d12">881</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB4" target="PIK3CA">
+      <data key="d5">997</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">920</data>
+      <data key="d11">900</data>
+      <data key="d12">719</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB4" target="PIK3R1">
+      <data key="d5">994</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">920</data>
+      <data key="d11">900</data>
+      <data key="d12">384</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB4" target="PLCG1">
+      <data key="d5">803</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">158</data>
+      <data key="d11">650</data>
+      <data key="d12">388</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB4" target="RNF41">
+      <data key="d5">865</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">802</data>
+      <data key="d11">0</data>
+      <data key="d12">347</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB4" target="RPS27A">
+      <data key="d5">721</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">59</data>
+      <data key="d10">456</data>
+      <data key="d11">500</data>
+      <data key="d12">0</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB4" target="SHC1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">465</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBB4" target="SRC">
+      <data key="d5">856</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">158</data>
+      <data key="d11">800</data>
+      <data key="d12">218</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="ERBIN" target="HSP90AA1">
+      <data key="d5">759</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">457</data>
+      <data key="d11">500</data>
+      <data key="d12">157</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EREG" target="HBEGF">
+      <data key="d5">896</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">112</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">822</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EREG" target="KRAS">
+      <data key="d5">741</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">60</data>
+      <data key="d10">0</data>
+      <data key="d11">500</data>
+      <data key="d12">494</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EREG" target="NRG1">
+      <data key="d5">895</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">622</data>
+      <data key="d11">400</data>
+      <data key="d12">560</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EREG" target="NRG2">
+      <data key="d5">752</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">604</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="EREG" target="NRG4">
+      <data key="d5">720</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">553</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="FYN" target="HRAS">
+      <data key="d5">798</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">426</data>
+      <data key="d11">500</data>
+      <data key="d12">329</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="FYN" target="HSP90AA1">
+      <data key="d5">938</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">836</data>
+      <data key="d11">500</data>
+      <data key="d12">314</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="FYN" target="PIK3CA">
+      <data key="d5">956</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">56</data>
+      <data key="d10">0</data>
+      <data key="d11">900</data>
+      <data key="d12">577</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="FYN" target="PIK3R1">
+      <data key="d5">997</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">77</data>
+      <data key="d10">961</data>
+      <data key="d11">900</data>
+      <data key="d12">423</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="FYN" target="PLCG1">
+      <data key="d5">818</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">457</data>
+      <data key="d11">500</data>
+      <data key="d12">364</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="FYN" target="PRKCD">
+      <data key="d5">969</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">125</data>
+      <data key="d9">81</data>
+      <data key="d10">950</data>
+      <data key="d11">0</data>
+      <data key="d12">335</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="FYN" target="RHOA">
+      <data key="d5">960</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">90</data>
+      <data key="d10">147</data>
+      <data key="d11">900</data>
+      <data key="d12">550</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="FYN" target="SHC1">
+      <data key="d5">993</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">757</data>
+      <data key="d11">900</data>
+      <data key="d12">742</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="FYN" target="SOS1">
+      <data key="d5">822</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">65</data>
+      <data key="d10">570</data>
+      <data key="d11">400</data>
+      <data key="d12">351</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="FYN" target="SRC">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">55</data>
+      <data key="d9">867</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">457</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="FYN" target="YES1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">53</data>
+      <data key="d9">943</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">60</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="GAB1" target="GRB2">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">808</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="GAB1" target="PIK3CA">
+      <data key="d5">974</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">562</data>
+      <data key="d11">900</data>
+      <data key="d12">441</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="GAB1" target="PIK3R1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">116</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">279</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="GAB1" target="PLCG1">
+      <data key="d5">883</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">838</data>
+      <data key="d11">0</data>
+      <data key="d12">310</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="GAB1" target="SHC1">
+      <data key="d5">998</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">973</data>
+      <data key="d11">900</data>
+      <data key="d12">570</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="GAB1" target="SOS1">
+      <data key="d5">991</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">773</data>
+      <data key="d11">900</data>
+      <data key="d12">663</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="GAB1" target="SRC">
+      <data key="d5">898</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">47</data>
+      <data key="d10">706</data>
+      <data key="d11">400</data>
+      <data key="d12">469</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="GRB2" target="HRAS">
+      <data key="d5">875</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">87</data>
+      <data key="d10">371</data>
+      <data key="d11">500</data>
+      <data key="d12">617</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="GRB2" target="HSP90AA1">
+      <data key="d5">722</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">71</data>
+      <data key="d10">164</data>
+      <data key="d11">500</data>
+      <data key="d12">370</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="GRB2" target="KRAS">
+      <data key="d5">916</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">98</data>
+      <data key="d10">631</data>
+      <data key="d11">500</data>
+      <data key="d12">560</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="GRB2" target="NRAS">
+      <data key="d5">801</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">99</data>
+      <data key="d10">162</data>
+      <data key="d11">500</data>
+      <data key="d12">536</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="GRB2" target="PIK3CA">
+      <data key="d5">993</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">944</data>
+      <data key="d11">400</data>
+      <data key="d12">820</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="GRB2" target="PIK3R1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">999</data>
+      <data key="d11">400</data>
+      <data key="d12">697</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="GRB2" target="PLCG1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">434</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="GRB2" target="PTPN12">
+      <data key="d5">869</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">54</data>
+      <data key="d10">805</data>
+      <data key="d11">0</data>
+      <data key="d12">348</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="GRB2" target="SHC1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">69</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">947</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="GRB2" target="SOS1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">68</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">948</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="GRB2" target="SRC">
+      <data key="d5">994</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">829</data>
+      <data key="d11">900</data>
+      <data key="d12">682</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="GRB7" target="SHC1">
+      <data key="d5">902</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">871</data>
+      <data key="d11">0</data>
+      <data key="d12">278</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HBEGF" target="NRG1">
+      <data key="d5">738</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">567</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HBEGF" target="NRG2">
+      <data key="d5">709</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">536</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HRAS" target="KRAS">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">50</data>
+      <data key="d9">942</data>
+      <data key="d10">812</data>
+      <data key="d11">900</data>
+      <data key="d12">490</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HRAS" target="NRAS">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">50</data>
+      <data key="d9">945</data>
+      <data key="d10">800</data>
+      <data key="d11">900</data>
+      <data key="d12">447</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HRAS" target="PIK3CA">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">78</data>
+      <data key="d10">970</data>
+      <data key="d11">900</data>
+      <data key="d12">826</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HRAS" target="PIK3R1">
+      <data key="d5">997</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">948</data>
+      <data key="d11">900</data>
+      <data key="d12">498</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HRAS" target="PRKCA">
+      <data key="d5">934</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">900</data>
+      <data key="d12">373</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HRAS" target="PRKCE">
+      <data key="d5">908</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">43</data>
+      <data key="d11">900</data>
+      <data key="d12">123</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HRAS" target="SHC1">
+      <data key="d5">732</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">70</data>
+      <data key="d10">0</data>
+      <data key="d11">500</data>
+      <data key="d12">470</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HRAS" target="SOS1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">65</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">807</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HRAS" target="SRC">
+      <data key="d5">992</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">116</data>
+      <data key="d10">793</data>
+      <data key="d11">900</data>
+      <data key="d12">656</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HRAS" target="YES1">
+      <data key="d5">716</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">103</data>
+      <data key="d10">317</data>
+      <data key="d11">500</data>
+      <data key="d12">184</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HSP90AA1" target="KRAS">
+      <data key="d5">803</data>
+      <data key="d6">42</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">60</data>
+      <data key="d10">213</data>
+      <data key="d11">500</data>
+      <data key="d12">531</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HSP90AA1" target="PIK3CA">
+      <data key="d5">847</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">64</data>
+      <data key="d10">0</data>
+      <data key="d11">500</data>
+      <data key="d12">701</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HSP90AA1" target="PLCG1">
+      <data key="d5">722</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">66</data>
+      <data key="d10">201</data>
+      <data key="d11">500</data>
+      <data key="d12">343</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HSP90AA1" target="PRKCE">
+      <data key="d5">725</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">655</data>
+      <data key="d11">0</data>
+      <data key="d12">237</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HSP90AA1" target="RHOA">
+      <data key="d5">753</data>
+      <data key="d6">42</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">186</data>
+      <data key="d10">0</data>
+      <data key="d11">500</data>
+      <data key="d12">442</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HSP90AA1" target="RPS27A">
+      <data key="d5">821</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">522</data>
+      <data key="d10">96</data>
+      <data key="d11">500</data>
+      <data key="d12">271</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HSP90AA1" target="SRC">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">986</data>
+      <data key="d11">800</data>
+      <data key="d12">765</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HSP90AA1" target="STUB1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">78</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">852</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HSP90AA1" target="UBA52">
+      <data key="d5">859</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">382</data>
+      <data key="d10">479</data>
+      <data key="d11">500</data>
+      <data key="d12">228</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HSP90AA1" target="UBB">
+      <data key="d5">896</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">689</data>
+      <data key="d10">131</data>
+      <data key="d11">500</data>
+      <data key="d12">322</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="HSP90AA1" target="UBC">
+      <data key="d5">904</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">730</data>
+      <data key="d10">131</data>
+      <data key="d11">500</data>
+      <data key="d12">284</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="KRAS" target="NRAS">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">50</data>
+      <data key="d9">942</data>
+      <data key="d10">800</data>
+      <data key="d11">900</data>
+      <data key="d12">307</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="KRAS" target="NRG1">
+      <data key="d5">701</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">109</data>
+      <data key="d11">500</data>
+      <data key="d12">383</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="KRAS" target="PIK3CA">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">122</data>
+      <data key="d10">969</data>
+      <data key="d11">900</data>
+      <data key="d12">929</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="KRAS" target="PIK3R1">
+      <data key="d5">994</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">875</data>
+      <data key="d11">900</data>
+      <data key="d12">591</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="KRAS" target="PRKCA">
+      <data key="d5">937</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">59</data>
+      <data key="d10">119</data>
+      <data key="d11">900</data>
+      <data key="d12">340</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="KRAS" target="PRKCE">
+      <data key="d5">913</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">43</data>
+      <data key="d11">900</data>
+      <data key="d12">172</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="KRAS" target="RPS27A">
+      <data key="d5">701</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">345</data>
+      <data key="d11">500</data>
+      <data key="d12">130</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="KRAS" target="SHC1">
+      <data key="d5">779</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">60</data>
+      <data key="d10">339</data>
+      <data key="d11">500</data>
+      <data key="d12">373</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="KRAS" target="SOS1">
+      <data key="d5">997</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">98</data>
+      <data key="d10">847</data>
+      <data key="d11">900</data>
+      <data key="d12">857</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="KRAS" target="SRC">
+      <data key="d5">993</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">116</data>
+      <data key="d10">700</data>
+      <data key="d11">900</data>
+      <data key="d12">782</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="KRAS" target="YES1">
+      <data key="d5">845</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">118</data>
+      <data key="d10">564</data>
+      <data key="d11">500</data>
+      <data key="d12">291</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="MATK" target="SRC">
+      <data key="d5">732</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">101</data>
+      <data key="d9">75</data>
+      <data key="d10">476</data>
+      <data key="d11">0</data>
+      <data key="d12">459</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="NRAS" target="PIK3CA">
+      <data key="d5">998</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">110</data>
+      <data key="d10">923</data>
+      <data key="d11">900</data>
+      <data key="d12">800</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="NRAS" target="PIK3R1">
+      <data key="d5">990</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">825</data>
+      <data key="d11">900</data>
+      <data key="d12">497</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="NRAS" target="PRKCA">
+      <data key="d5">929</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">68</data>
+      <data key="d10">0</data>
+      <data key="d11">900</data>
+      <data key="d12">302</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="NRAS" target="PRKCD">
+      <data key="d5">776</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">86</data>
+      <data key="d10">451</data>
+      <data key="d11">500</data>
+      <data key="d12">215</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="NRAS" target="PRKCE">
+      <data key="d5">910</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">43</data>
+      <data key="d11">900</data>
+      <data key="d12">136</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="NRAS" target="RPS27A">
+      <data key="d5">703</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">396</data>
+      <data key="d11">500</data>
+      <data key="d12">64</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="NRAS" target="SOS1">
+      <data key="d5">995</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">98</data>
+      <data key="d10">781</data>
+      <data key="d11">900</data>
+      <data key="d12">821</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="NRAS" target="SRC">
+      <data key="d5">972</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">117</data>
+      <data key="d10">377</data>
+      <data key="d11">900</data>
+      <data key="d12">552</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="NRAS" target="YES1">
+      <data key="d5">752</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">122</data>
+      <data key="d10">377</data>
+      <data key="d11">500</data>
+      <data key="d12">202</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="NRG1" target="NRG2">
+      <data key="d5">920</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">900</data>
+      <data key="d12">238</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="NRG1" target="NRG3">
+      <data key="d5">935</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">59</data>
+      <data key="d10">0</data>
+      <data key="d11">900</data>
+      <data key="d12">365</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="NRG1" target="NRG4">
+      <data key="d5">983</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">100</data>
+      <data key="d11">900</data>
+      <data key="d12">830</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="NRG1" target="PIK3CA">
+      <data key="d5">752</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">605</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="NRG1" target="SRC">
+      <data key="d5">761</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">619</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="NRG2" target="NRG3">
+      <data key="d5">943</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">0</data>
+      <data key="d11">900</data>
+      <data key="d12">443</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="NRG2" target="NRG4">
+      <data key="d5">995</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">66</data>
+      <data key="d10">100</data>
+      <data key="d11">900</data>
+      <data key="d12">955</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="NRG3" target="NRG4">
+      <data key="d5">993</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">900</data>
+      <data key="d12">937</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PIK3CA" target="PIK3R1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">129</data>
+      <data key="d10">999</data>
+      <data key="d11">988</data>
+      <data key="d12">886</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PIK3CA" target="PLCG1">
+      <data key="d5">994</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">152</data>
+      <data key="d10">802</data>
+      <data key="d11">900</data>
+      <data key="d12">726</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PIK3CA" target="PRKCD">
+      <data key="d5">938</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">64</data>
+      <data key="d10">0</data>
+      <data key="d11">900</data>
+      <data key="d12">400</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PIK3CA" target="RHOA">
+      <data key="d5">902</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">69</data>
+      <data key="d10">49</data>
+      <data key="d11">500</data>
+      <data key="d12">806</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PIK3CA" target="SHC1">
+      <data key="d5">796</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">400</data>
+      <data key="d12">675</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PIK3CA" target="SOS1">
+      <data key="d5">871</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">413</data>
+      <data key="d10">0</data>
+      <data key="d11">500</data>
+      <data key="d12">597</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PIK3CA" target="SRC">
+      <data key="d5">992</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">122</data>
+      <data key="d11">900</data>
+      <data key="d12">920</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PIK3R1" target="PLCG1">
+      <data key="d5">975</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">73</data>
+      <data key="d10">670</data>
+      <data key="d11">900</data>
+      <data key="d12">307</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PIK3R1" target="PRKCD">
+      <data key="d5">936</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">89</data>
+      <data key="d10">0</data>
+      <data key="d11">900</data>
+      <data key="d12">356</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PIK3R1" target="SHC1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">62</data>
+      <data key="d10">999</data>
+      <data key="d11">400</data>
+      <data key="d12">463</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PIK3R1" target="SOS1">
+      <data key="d5">995</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">95</data>
+      <data key="d10">987</data>
+      <data key="d11">500</data>
+      <data key="d12">397</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PIK3R1" target="SRC">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">66</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">703</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PIK3R1" target="YES1">
+      <data key="d5">763</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">72</data>
+      <data key="d10">457</data>
+      <data key="d11">500</data>
+      <data key="d12">171</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PLCG1" target="PRKCA">
+      <data key="d5">975</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">76</data>
+      <data key="d10">581</data>
+      <data key="d11">900</data>
+      <data key="d12">432</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PLCG1" target="PRKCD">
+      <data key="d5">921</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">0</data>
+      <data key="d11">900</data>
+      <data key="d12">246</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PLCG1" target="PRKCE">
+      <data key="d5">785</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">457</data>
+      <data key="d11">500</data>
+      <data key="d12">273</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PLCG1" target="RHOA">
+      <data key="d5">710</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">60</data>
+      <data key="d10">457</data>
+      <data key="d11">0</data>
+      <data key="d12">478</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PLCG1" target="SHC1">
+      <data key="d5">978</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">71</data>
+      <data key="d10">871</data>
+      <data key="d11">500</data>
+      <data key="d12">686</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PLCG1" target="SOS1">
+      <data key="d5">997</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">94</data>
+      <data key="d10">989</data>
+      <data key="d11">500</data>
+      <data key="d12">480</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PLCG1" target="SRC">
+      <data key="d5">954</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">59</data>
+      <data key="d10">673</data>
+      <data key="d11">750</data>
+      <data key="d12">477</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PRKCA" target="PRKCD">
+      <data key="d5">998</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">63</data>
+      <data key="d9">76</data>
+      <data key="d10">988</data>
+      <data key="d11">900</data>
+      <data key="d12">134</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PRKCA" target="PRKCE">
+      <data key="d5">993</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">96</data>
+      <data key="d10">988</data>
+      <data key="d11">400</data>
+      <data key="d12">101</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PRKCA" target="SHC1">
+      <data key="d5">706</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">58</data>
+      <data key="d10">348</data>
+      <data key="d11">400</data>
+      <data key="d12">297</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PRKCA" target="SRC">
+      <data key="d5">734</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">58</data>
+      <data key="d10">638</data>
+      <data key="d11">0</data>
+      <data key="d12">285</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PRKCD" target="PRKCE">
+      <data key="d5">966</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">69</data>
+      <data key="d9">75</data>
+      <data key="d10">628</data>
+      <data key="d11">900</data>
+      <data key="d12">121</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PRKCD" target="SHC1">
+      <data key="d5">929</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">167</data>
+      <data key="d10">829</data>
+      <data key="d11">400</data>
+      <data key="d12">272</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PRKCD" target="SRC">
+      <data key="d5">982</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">120</data>
+      <data key="d9">172</data>
+      <data key="d10">653</data>
+      <data key="d11">900</data>
+      <data key="d12">419</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PTK6" target="SRC">
+      <data key="d5">825</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">80</data>
+      <data key="d9">70</data>
+      <data key="d10">801</data>
+      <data key="d11">0</data>
+      <data key="d12">96</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PTPN12" target="SHC1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">101</data>
+      <data key="d10">999</data>
+      <data key="d11">700</data>
+      <data key="d12">355</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="PTPN12" target="SRC">
+      <data key="d5">771</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">65</data>
+      <data key="d10">554</data>
+      <data key="d11">0</data>
+      <data key="d12">496</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="RHOA" target="RPS27A">
+      <data key="d5">972</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">249</data>
+      <data key="d10">925</data>
+      <data key="d11">500</data>
+      <data key="d12">138</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="RHOA" target="SRC">
+      <data key="d5">995</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">92</data>
+      <data key="d10">684</data>
+      <data key="d11">900</data>
+      <data key="d12">849</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="RHOA" target="UBB">
+      <data key="d5">780</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">550</data>
+      <data key="d10">63</data>
+      <data key="d11">500</data>
+      <data key="d12">82</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="RHOA" target="UBC">
+      <data key="d5">813</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">290</data>
+      <data key="d10">469</data>
+      <data key="d11">500</data>
+      <data key="d12">129</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="RHOA" target="YES1">
+      <data key="d5">873</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">99</data>
+      <data key="d10">690</data>
+      <data key="d11">500</data>
+      <data key="d12">200</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="RNF41" target="USP8">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">999</data>
+      <data key="d11">500</data>
+      <data key="d12">911</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="RPS27A" target="SRC">
+      <data key="d5">760</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">465</data>
+      <data key="d11">500</data>
+      <data key="d12">178</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="RPS27A" target="STUB1">
+      <data key="d5">765</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">71</data>
+      <data key="d10">471</data>
+      <data key="d11">500</data>
+      <data key="d12">158</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="RPS27A" target="UBA52">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">60</data>
+      <data key="d9">997</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">271</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="RPS27A" target="UBB">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">61</data>
+      <data key="d9">956</data>
+      <data key="d10">990</data>
+      <data key="d11">900</data>
+      <data key="d12">104</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="RPS27A" target="UBC">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">956</data>
+      <data key="d10">990</data>
+      <data key="d11">900</data>
+      <data key="d12">65</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="RPS27A" target="USP8">
+      <data key="d5">743</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">73</data>
+      <data key="d10">457</data>
+      <data key="d11">500</data>
+      <data key="d12">100</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="SHC1" target="SOS1">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">77</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">788</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="SHC1" target="SRC">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">54</data>
+      <data key="d10">999</data>
+      <data key="d11">900</data>
+      <data key="d12">644</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="SHC1" target="YES1">
+      <data key="d5">907</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">154</data>
+      <data key="d10">457</data>
+      <data key="d11">800</data>
+      <data key="d12">114</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="SOS1" target="SRC">
+      <data key="d5">870</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">0</data>
+      <data key="d10">114</data>
+      <data key="d11">500</data>
+      <data key="d12">732</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="SRC" target="YES1">
+      <data key="d5">998</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">52</data>
+      <data key="d9">933</data>
+      <data key="d10">886</data>
+      <data key="d11">800</data>
+      <data key="d12">59</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="STUB1" target="UBA52">
+      <data key="d5">760</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">85</data>
+      <data key="d10">477</data>
+      <data key="d11">500</data>
+      <data key="d12">116</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="STUB1" target="UBC">
+      <data key="d5">965</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">75</data>
+      <data key="d10">918</data>
+      <data key="d11">500</data>
+      <data key="d12">199</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="UBA52" target="UBB">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">56</data>
+      <data key="d9">957</data>
+      <data key="d10">992</data>
+      <data key="d11">900</data>
+      <data key="d12">150</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="UBA52" target="UBC">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">49</data>
+      <data key="d9">956</data>
+      <data key="d10">989</data>
+      <data key="d11">900</data>
+      <data key="d12">124</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="UBB" target="UBC">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">47</data>
+      <data key="d9">964</data>
+      <data key="d10">947</data>
+      <data key="d11">900</data>
+      <data key="d12">102</data>
+      <data key="d13">1</data>
+    </edge>
+    <edge source="UBC" target="USP8">
+      <data key="d5">999</data>
+      <data key="d6">0</data>
+      <data key="d7">0</data>
+      <data key="d8">0</data>
+      <data key="d9">82</data>
+      <data key="d10">999</data>
+      <data key="d11">500</data>
+      <data key="d12">277</data>
+      <data key="d13">1</data>
+    </edge>
+  </graph>
+</graphml>

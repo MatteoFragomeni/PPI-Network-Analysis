@@ -1,0 +1,10 @@
+{
+    "number_of_nodes": 50,
+    "number_of_edges": 330,
+    "density": 0.2693877551020408,
+    "average_degree": 13.2,
+    "average_clustering": 0.7251178636676262,
+    "number_of_connected_components": 1,
+    "largest_component_size": 50,
+    "number_of_isolated_nodes": 0
+}

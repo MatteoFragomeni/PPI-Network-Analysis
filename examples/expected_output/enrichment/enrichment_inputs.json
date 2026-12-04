@@ -1,0 +1,31 @@
+{
+    "mapping": {
+        "total_proteins": 50,
+        "eligible_proteins": 47,
+        "excluded_unmapped": 0,
+        "excluded_ambiguous": 0,
+        "excluded_missing_ensembl": 0,
+        "excluded_multiple_ensembl": 3,
+        "duplicate_ensembl_ids": 0
+    },
+    "degree_hubs": {
+        "input_count": 10,
+        "eligible_count": 9,
+        "not_in_mapping": 0,
+        "unmapped": 0,
+        "ambiguous": 0,
+        "missing_ensembl": 0,
+        "multiple_ensembl": 1,
+        "duplicate_ensembl_ids": 0
+    },
+    "betweenness_hubs": {
+        "input_count": 10,
+        "eligible_count": 9,
+        "not_in_mapping": 0,
+        "unmapped": 0,
+        "ambiguous": 0,
+        "missing_ensembl": 0,
+        "multiple_ensembl": 1,
+        "duplicate_ensembl_ids": 0
+    }
+}

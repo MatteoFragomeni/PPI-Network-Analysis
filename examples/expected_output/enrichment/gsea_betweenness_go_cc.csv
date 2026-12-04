@@ -1,0 +1,4 @@
+analysis_id,ranking_metric,gene_set_collection,term,description,es,nes,nominal_p_value,fdr_q_value,fwer_p_value,gene_set_size,leading_edge_genes,significant
+betweenness_go_cc,betweenness,GO Cellular Component,GOCC_ANCHORING_JUNCTION,https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/GOCC_ANCHORING_JUNCTION,0.8131456912595454,1.1360577876111906,0.19839679358717435,0.6605412629468761,0.536,15,EGFR;SRC;AKT1;PIK3CA;RHOA;PIK3R1;SHC1;KRAS,False
+betweenness_go_cc,betweenness,GO Cellular Component,GOCC_VESICLE_MEMBRANE,https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/GOCC_VESICLE_MEMBRANE,0.7988882229636932,1.1262742062225486,0.25250501002004005,0.35583027063147343,0.568,15,EGFR;ERBB2,False
+betweenness_go_cc,betweenness,GO Cellular Component,GOCC_MITOCHONDRION,https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/GOCC_MITOCHONDRION,0.7123551534931774,1.0162872689721665,0.5145436308926781,0.5141997995322419,0.879,15,HSP90AA1;SRC;AKT1;RPS27A;ERBB4;SHC1;KRAS,False
