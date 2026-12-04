@@ -1,6 +1,5 @@
 
-"""Interactive visualization of protein-protein interaction networks."""
-
+"""Interactive and statistical visualizations for PPI networks."""
 
 import logging
 import math
@@ -8,6 +7,7 @@ from pathlib import Path
 
 import networkx as nx
 import pandas as pd
+import plotly.graph_objects as go
 from pyvis.network import Network
 
 
@@ -31,6 +31,10 @@ EVIDENCE_ATTRIBUTES = (
     "textmining",
 )
 
+
+# ---------------------------------------------------------------------
+# Shared validation and plotting utilities
+# ---------------------------------------------------------------------
 
 def _validate_visualization_inputs(
     graph: nx.Graph,
@@ -121,6 +125,303 @@ def _validate_visualization_inputs(
     return output_path
 
 
+def _validate_metric_table(
+    metrics: pd.DataFrame,
+    required_columns: set[str],
+) -> None:
+    """Validate a metric table used to generate statistical plots."""
+
+    if not isinstance(metrics, pd.DataFrame):
+        raise TypeError("metrics must be a pandas DataFrame.")
+
+    missing_columns = required_columns.difference(metrics.columns)
+    if missing_columns:
+        raise ValueError(
+            "metrics is missing required columns: "
+            f"{sorted(missing_columns)}."
+        )
+
+    if metrics["protein"].isna().any():
+        raise ValueError("metrics contains missing protein identifiers.")
+
+    if metrics["protein"].duplicated().any():
+        raise ValueError("metrics contains duplicated protein identifiers.")
+
+
+def _validate_html_output(output_file: str | Path) -> Path:
+    """Validate an HTML output path."""
+
+    if not isinstance(output_file, (str, Path)):
+        raise TypeError("output_file must be a string or Path.")
+
+    output_path = Path(output_file)
+
+    if output_path.suffix.lower() != ".html":
+        raise ValueError("output_file must have an .html extension.")
+
+    return output_path
+
+
+def _validate_numeric_metric(
+    metrics: pd.DataFrame,
+    column: str,
+) -> pd.Series:
+    """Return a validated numeric metric column."""
+
+    try:
+        values = pd.to_numeric(metrics[column], errors="raise")
+    except (TypeError, ValueError) as error:
+        raise ValueError(
+            f"Metric '{column}' must contain numeric values."
+        ) from error
+
+    if values.isna().any():
+        raise ValueError(
+            f"Metric '{column}' contains missing values."
+        )
+
+    if not values.map(math.isfinite).all():
+        raise ValueError(
+            f"Metric '{column}' contains non-finite values."
+        )
+
+    if (values < 0).any():
+        raise ValueError(
+            f"Metric '{column}' cannot contain negative values."
+        )
+
+    return values.astype(float)
+
+
+def _write_plotly_figure(
+    figure: go.Figure,
+    output_file: str | Path,
+) -> Path:
+    """Save a Plotly figure as a self-contained offline HTML page.
+
+    Plotly JavaScript is stored once in the output directory and shared
+    by all HTML visualizations generated in that directory.
+    """
+
+    output_path = _validate_html_output(output_file)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    figure.write_html(
+        str(output_path),
+        full_html=True,
+        include_plotlyjs="directory",
+        config={
+            "responsive": True,
+            "displaylogo": False,
+        },
+    )
+
+    logger.info("Plotly visualization saved to %s.", output_path)
+
+    return output_path
+
+
+def _create_distribution_plot(
+    metrics: pd.DataFrame,
+    metric_column: str,
+    title: str,
+    x_axis_title: str,
+    output_file: str | Path,
+) -> Path:
+    """Create and save a histogram for a network metric."""
+
+    _validate_metric_table(
+        metrics,
+        {"protein", metric_column},
+    )
+
+    values = _validate_numeric_metric(metrics, metric_column)
+
+    number_of_bins = (
+        min(30, max(5, int(math.sqrt(len(values)))))
+        if len(values) > 0
+        else 10
+    )
+
+    figure = go.Figure()
+
+    figure.add_trace(
+        go.Histogram(
+            x=values,
+            nbinsx=number_of_bins,
+            marker={
+                "color": "#4c78a8",
+                "line": {
+                    "color": "#ffffff",
+                    "width": 1,
+                },
+            },
+            hovertemplate=(
+                f"{x_axis_title}: %{{x}}"
+                "<br>Number of proteins: %{y}"
+                "<extra></extra>"
+            ),
+        )
+    )
+
+    figure.update_layout(
+        title={
+            "text": title,
+            "x": 0.5,
+            "xanchor": "center",
+        },
+        xaxis_title=x_axis_title,
+        yaxis_title="Number of proteins",
+        template="plotly_white",
+        bargap=0.08,
+        height=500,
+        margin={
+            "l": 70,
+            "r": 30,
+            "t": 80,
+            "b": 70,
+        },
+    )
+
+    figure.update_xaxes(showgrid=False)
+    figure.update_yaxes(
+        rangemode="tozero",
+        gridcolor="#e5e5e5",
+    )
+
+    return _write_plotly_figure(figure, output_file)
+
+
+def _create_hub_ranking_plot(
+    metrics: pd.DataFrame,
+    hubs: pd.DataFrame,
+    metric_column: str,
+    title: str,
+    x_axis_title: str,
+    output_file: str | Path,
+) -> Path:
+    """Create and save a horizontal bar chart of ranked hub proteins."""
+
+    _validate_metric_table(
+        metrics,
+        {"protein", metric_column},
+    )
+
+    if not isinstance(hubs, pd.DataFrame):
+        raise TypeError("hubs must be a pandas DataFrame.")
+
+    missing_columns = REQUIRED_HUB_COLUMNS.difference(hubs.columns)
+    if missing_columns:
+        raise ValueError(
+            "hubs is missing required columns: "
+            f"{sorted(missing_columns)}."
+        )
+
+    if hubs["protein"].isna().any():
+        raise ValueError("hubs contains missing protein identifiers.")
+
+    if hubs["protein"].duplicated().any():
+        raise ValueError("hubs contains duplicated protein identifiers.")
+
+    try:
+        ranks = pd.to_numeric(hubs["rank"], errors="raise")
+    except (TypeError, ValueError) as error:
+        raise ValueError("Hub ranks must be numeric.") from error
+
+    if ranks.isna().any() or not ranks.map(math.isfinite).all():
+        raise ValueError("Hub ranks must be finite and non-missing.")
+
+    if (ranks <= 0).any():
+        raise ValueError("Hub ranks must be greater than zero.")
+
+    metric_values = _validate_numeric_metric(
+        metrics,
+        metric_column,
+    )
+
+    metric_lookup = pd.Series(
+        metric_values.to_numpy(),
+        index=metrics["protein"],
+    )
+
+    unknown_proteins = set(hubs["protein"]).difference(metric_lookup.index)
+
+    if unknown_proteins:
+        raise ValueError(
+            "Hub proteins are absent from metrics: "
+            f"{sorted(unknown_proteins)}."
+        )
+
+    plot_data = hubs[["protein"]].copy()
+    plot_data["rank"] = ranks.to_numpy()
+    plot_data["metric_value"] = (
+        plot_data["protein"].map(metric_lookup).astype(float)
+    )
+
+    plot_data = plot_data.sort_values(
+        ["rank", "protein"],
+        ascending=[True, True],
+    )
+
+    # Reversing the arrays places rank 1 at the top of the horizontal chart.
+    proteins = plot_data["protein"].astype(str).tolist()[::-1]
+    values = plot_data["metric_value"].tolist()[::-1]
+    rank_values = plot_data["rank"].tolist()[::-1]
+
+    figure = go.Figure()
+
+    figure.add_trace(
+        go.Bar(
+            x=values,
+            y=proteins,
+            orientation="h",
+            marker_color="#4c78a8",
+            customdata=rank_values,
+            hovertemplate=(
+                "Protein: %{y}"
+                "<br>Rank: %{customdata}"
+                f"<br>{x_axis_title}: %{{x}}"
+                "<extra></extra>"
+            ),
+        )
+    )
+
+    figure.update_layout(
+        title={
+            "text": title,
+            "x": 0.5,
+            "xanchor": "center",
+        },
+        xaxis_title=x_axis_title,
+        yaxis_title="Protein",
+        template="plotly_white",
+        height=max(400, 35 * len(proteins) + 150),
+        margin={
+            "l": 120,
+            "r": 40,
+            "t": 80,
+            "b": 70,
+        },
+        showlegend=False,
+    )
+
+    figure.update_xaxes(
+        rangemode="tozero",
+        gridcolor="#e5e5e5",
+    )
+    figure.update_yaxes(
+        categoryorder="array",
+        categoryarray=proteins,
+        showgrid=False,
+    )
+
+    return _write_plotly_figure(figure, output_file)
+
+
+# ---------------------------------------------------------------------
+# Interactive PyVis network
+# ---------------------------------------------------------------------
+
 def _format_node_title(
     protein: str,
     attributes: dict,
@@ -193,28 +494,6 @@ def create_interactive_network(
     degree hubs, betweenness hubs or proteins selected by both methods.
 
     Edge thickness is proportional to the STRING combined score.
-
-    Parameters
-    ----------
-    graph : networkx.Graph
-        Undirected PPI graph returned by build_ppi_graph().
-    metrics : pandas.DataFrame
-        Node-level metrics returned by calculate_node_metrics().
-    hubs : dict
-        Hub tables returned by identify_hubs(), with keys
-        'degree_hubs' and 'betweenness_hubs'.
-    output_file : str or pathlib.Path
-        Destination HTML file.
-
-    Returns
-    -------
-    pathlib.Path
-        Path to the generated HTML file.
-
-    Raises
-    ------
-    TypeError, ValueError
-        If input objects or their contents are invalid.
     """
 
     output_path = _validate_visualization_inputs(
@@ -395,3 +674,105 @@ def create_interactive_network(
     )
 
     return output_path
+
+
+# ---------------------------------------------------------------------
+# Network metric distributions
+# ---------------------------------------------------------------------
+
+def plot_degree_distribution(
+    metrics: pd.DataFrame,
+    output_file: str | Path,
+) -> Path:
+    """Plot the distribution of node degree values."""
+
+    return _create_distribution_plot(
+        metrics=metrics,
+        metric_column="degree",
+        title="Degree distribution",
+        x_axis_title="Degree",
+        output_file=output_file,
+    )
+
+
+def plot_betweenness_distribution(
+    metrics: pd.DataFrame,
+    output_file: str | Path,
+) -> Path:
+    """Plot the distribution of betweenness centrality values."""
+
+    return _create_distribution_plot(
+        metrics=metrics,
+        metric_column="betweenness_centrality",
+        title="Betweenness centrality distribution",
+        x_axis_title="Betweenness centrality",
+        output_file=output_file,
+    )
+
+
+def plot_clustering_distribution(
+    metrics: pd.DataFrame,
+    output_file: str | Path,
+) -> Path:
+    """Plot the distribution of clustering coefficient values."""
+
+    _validate_metric_table(
+        metrics,
+        {"protein", "clustering_coefficient"},
+    )
+
+    values = _validate_numeric_metric(
+        metrics,
+        "clustering_coefficient",
+    )
+
+    if (values > 1).any():
+        raise ValueError(
+            "Clustering coefficients must be between zero and one."
+        )
+
+    return _create_distribution_plot(
+        metrics=metrics,
+        metric_column="clustering_coefficient",
+        title="Clustering coefficient distribution",
+        x_axis_title="Clustering coefficient",
+        output_file=output_file,
+    )
+
+
+# ---------------------------------------------------------------------
+# Hub ranking plots
+# ---------------------------------------------------------------------
+
+def plot_degree_hubs(
+    metrics: pd.DataFrame,
+    hubs: pd.DataFrame,
+    output_file: str | Path,
+) -> Path:
+    """Plot degree values for proteins selected as degree hubs."""
+
+    return _create_hub_ranking_plot(
+        metrics=metrics,
+        hubs=hubs,
+        metric_column="degree",
+        title="Top proteins ranked by degree",
+        x_axis_title="Degree",
+        output_file=output_file,
+    )
+
+
+def plot_betweenness_hubs(
+    metrics: pd.DataFrame,
+    hubs: pd.DataFrame,
+    output_file: str | Path,
+) -> Path:
+    """Plot betweenness values for proteins selected as betweenness hubs."""
+
+    return _create_hub_ranking_plot(
+        metrics=metrics,
+        hubs=hubs,
+        metric_column="betweenness_centrality",
+        title="Top proteins ranked by betweenness centrality",
+        x_axis_title="Betweenness centrality",
+        output_file=output_file,
+    )

@@ -16,12 +16,39 @@
 * { box-sizing: border-box; }
 body {
     font-family: Arial, sans-serif;
-    max-width: 1200px;
-    margin: 36px auto;
-    padding: 0 24px 48px;
+    margin: 0;
     line-height: 1.55;
     color: var(--ink);
     background: #ffffff;
+}
+.report-index {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    overflow-y: auto;
+    padding: 28px 20px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+}
+.report-index h2 {
+    margin: 0 0 16px;
+    padding: 0;
+    border: 0;
+    font-size: 1.15em;
+}
+.report-index ol {
+    margin: 0;
+    padding-left: 22px;
+}
+.report-index li { margin: 11px 0; }
+.report-index a { text-decoration: none; }
+.report-index a:hover { text-decoration: underline; }
+.report-content {
+    max-width: 1260px;
+    margin-left: 260px;
+    padding: 32px 36px 56px;
 }
 h1, h2, h3, h4, h5 { color: var(--accent); }
 h1 { border-bottom: 3px solid var(--accent); padding-bottom: 12px; }
@@ -94,22 +121,72 @@ th.numeric-column, td.numeric-column {
     height: 100%;
     border: 0;
 }
+.plot-frame {
+    width: 100%;
+    height: 540px;
+    margin: 16px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface);
+}
+.plot-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+@media (max-width: 850px) {
+    .report-index {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        width: 100%;
+        max-height: none;
+        padding: 12px 18px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+    }
+    .report-index h2 { margin-bottom: 6px; }
+    .report-index ol { columns: 2; column-gap: 24px; }
+    .report-index li { margin: 4px 0; }
+    .report-content {
+        margin-left: 0;
+        padding: 22px 18px 40px;
+    }
+}
 @media (max-width: 650px) {
     .network-frame { height: 680px; }
-    body { margin: 18px auto; padding: 0 12px 32px; }
+    .plot-frame { height: 460px; }
+    .report-index ol { columns: 1; }
+    .report-content { padding: 18px 12px 32px; }
     th, td { padding: 7px; }
 }
 </style>
 </head>
 <body>
 
+<nav class="report-index" aria-label="Report contents">
+    <h2>Contents</h2>
+    <ol>
+        <li><a href="#analysis-overview">Analysis overview</a></li>
+        <li><a href="#data-retrieval">Data retrieval and preprocessing</a></li>
+        <li><a href="#network-topology">Network topology and metrics</a></li>
+        <li><a href="#hub-identification">Hub identification</a></li>
+        <li><a href="#functional-enrichment">Functional enrichment</a></li>
+        <li><a href="#interactive-network">Interactive network</a></li>
+        <li><a href="#output-files">Reproducibility metadata</a></li>
+    </ol>
+</nav>
+
+<main class="report-content">
 <h1>Protein-Protein Interaction Network Analysis</h1>
 <p class="metadata">
-Analysis ID: analysis_20261204_130914<br>
-Execution timestamp: 2026-12-04T13:09:14+01:00
+Analysis ID: analysis_20261204_170357<br>
+Execution timestamp: 2026-12-04T17:03:57+01:00
 </p>
 
-<h2>1. Analysis overview</h2>
+<h2 id="analysis-overview">1. Analysis overview</h2>
 <p>
 This report summarizes STRING data retrieval, network construction,
 topological metrics, hub identification, gene identifier mapping
@@ -128,7 +205,7 @@ and functional enrichment.
     <span class="stat-label">Significant GSEA terms</span></div>
 </div>
 
-<h2>2. Data retrieval and preprocessing</h2>
+<h2 id="data-retrieval">2. Data retrieval and preprocessing</h2>
 <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td>Input proteins</td><td>50</td></tr><tr><td>STRING mapped proteins</td><td>50</td></tr><tr><td>Unmapped input proteins</td><td>0</td></tr><tr><td>Retrieved interactions</td><td>877</td></tr><tr><td>Filtered interactions</td><td>330</td></tr><tr><td>Gene mapping: mapped</td><td>50</td></tr><tr><td>Gene mapping: unmapped</td><td>0</td></tr><tr><td>Gene mapping: ambiguous</td><td>0</td></tr></tbody></table></div>
 <p class="download-links">
 <a href="input/input_proteins.csv">Input proteins (CSV)</a> |
@@ -137,11 +214,26 @@ and functional enrichment.
 <a href="preprocessing/processing_summary.json">Preprocessing summary (JSON)</a>
 </p>
 
-<h2>3. Network topology</h2>
+<h2 id="network-topology">3. Network topology</h2>
 <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td>Number of nodes</td><td>50</td></tr><tr><td>Number of edges</td><td>330</td></tr><tr><td>Density</td><td>0.2694</td></tr><tr><td>Average degree</td><td>13.2</td></tr><tr><td>Average clustering</td><td>0.7251</td></tr><tr><td>Number of connected components</td><td>1</td></tr><tr><td>Largest component size</td><td>50</td></tr><tr><td>Number of isolated nodes</td><td>0</td></tr></tbody></table></div>
 <h3>Node-level metrics</h3>
 <p class="section-note">Metrics for all proteins in the network.</p>
 <div class="table-wrap"><table><thead><tr><th>protein</th><th>degree</th><th>degree_centrality</th><th>betweenness_centrality</th><th>clustering_coefficient</th></tr></thead><tbody><tr><td>AKT1</td><td>24</td><td>0.4898</td><td>0.03225</td><td>0.5254</td></tr><tr><td>AKT2</td><td>7</td><td>0.1429</td><td>0.0003478</td><td>0.8571</td></tr><tr><td>AKT3</td><td>7</td><td>0.1429</td><td>0.0003478</td><td>0.8571</td></tr><tr><td>BTC</td><td>11</td><td>0.2245</td><td>0.0002953</td><td>0.9455</td></tr><tr><td>CDC37</td><td>9</td><td>0.1837</td><td>0.003635</td><td>0.6944</td></tr><tr><td>CUL5</td><td>6</td><td>0.1224</td><td>0.003119</td><td>0.8</td></tr><tr><td>DIAPH1</td><td>2</td><td>0.04082</td><td>0</td><td>1</td></tr><tr><td>EGF</td><td>26</td><td>0.5306</td><td>0.0289</td><td>0.5292</td></tr><tr><td>EGFR</td><td>41</td><td>0.8367</td><td>0.2338</td><td>0.2902</td></tr><tr><td>ERBB2</td><td>36</td><td>0.7347</td><td>0.1646</td><td>0.3317</td></tr></tbody></table></div><details class="expandable-table"><summary>Show all proteins (50 total)</summary><div class="table-wrap"><table><thead><tr><th>protein</th><th>degree</th><th>degree_centrality</th><th>betweenness_centrality</th><th>clustering_coefficient</th></tr></thead><tbody><tr><td>AKT1</td><td>24</td><td>0.4898</td><td>0.03225</td><td>0.5254</td></tr><tr><td>AKT2</td><td>7</td><td>0.1429</td><td>0.0003478</td><td>0.8571</td></tr><tr><td>AKT3</td><td>7</td><td>0.1429</td><td>0.0003478</td><td>0.8571</td></tr><tr><td>BTC</td><td>11</td><td>0.2245</td><td>0.0002953</td><td>0.9455</td></tr><tr><td>CDC37</td><td>9</td><td>0.1837</td><td>0.003635</td><td>0.6944</td></tr><tr><td>CUL5</td><td>6</td><td>0.1224</td><td>0.003119</td><td>0.8</td></tr><tr><td>DIAPH1</td><td>2</td><td>0.04082</td><td>0</td><td>1</td></tr><tr><td>EGF</td><td>26</td><td>0.5306</td><td>0.0289</td><td>0.5292</td></tr><tr><td>EGFR</td><td>41</td><td>0.8367</td><td>0.2338</td><td>0.2902</td></tr><tr><td>ERBB2</td><td>36</td><td>0.7347</td><td>0.1646</td><td>0.3317</td></tr><tr><td>ERBB3</td><td>26</td><td>0.5306</td><td>0.03553</td><td>0.5077</td></tr><tr><td>ERBB4</td><td>23</td><td>0.4694</td><td>0.02542</td><td>0.5573</td></tr><tr><td>ERBIN</td><td>3</td><td>0.06122</td><td>0</td><td>1</td></tr><tr><td>EREG</td><td>11</td><td>0.2245</td><td>0.0005804</td><td>0.9091</td></tr><tr><td>FYN</td><td>14</td><td>0.2857</td><td>0.006263</td><td>0.6484</td></tr><tr><td>GAB1</td><td>11</td><td>0.2245</td><td>0.000304</td><td>0.9455</td></tr><tr><td>GRB2</td><td>18</td><td>0.3673</td><td>0.003965</td><td>0.7908</td></tr><tr><td>GRB7</td><td>4</td><td>0.08163</td><td>0</td><td>1</td></tr><tr><td>HBEGF</td><td>9</td><td>0.1837</td><td>0</td><td>1</td></tr><tr><td>HRAS</td><td>18</td><td>0.3673</td><td>0.005835</td><td>0.7059</td></tr><tr><td>HSP90AA1</td><td>24</td><td>0.4898</td><td>0.07519</td><td>0.4094</td></tr><tr><td>KRAS</td><td>21</td><td>0.4286</td><td>0.01437</td><td>0.619</td></tr><tr><td>MATK</td><td>3</td><td>0.06122</td><td>0</td><td>1</td></tr><tr><td>MEMO1</td><td>1</td><td>0.02041</td><td>0</td><td>0</td></tr><tr><td>NRAS</td><td>18</td><td>0.3673</td><td>0.01029</td><td>0.634</td></tr><tr><td>NRG1</td><td>14</td><td>0.2857</td><td>0.003577</td><td>0.7802</td></tr><tr><td>NRG2</td><td>11</td><td>0.2245</td><td>0.0002953</td><td>0.9455</td></tr><tr><td>NRG3</td><td>9</td><td>0.1837</td><td>0</td><td>1</td></tr><tr><td>NRG4</td><td>10</td><td>0.2041</td><td>9.448e-05</td><td>0.9778</td></tr><tr><td>PIK3CA</td><td>23</td><td>0.4694</td><td>0.02122</td><td>0.6126</td></tr><tr><td>PIK3R1</td><td>21</td><td>0.4286</td><td>0.01628</td><td>0.6381</td></tr><tr><td>PLCG1</td><td>19</td><td>0.3878</td><td>0.01148</td><td>0.6374</td></tr><tr><td>PRKCA</td><td>9</td><td>0.1837</td><td>0.001306</td><td>0.75</td></tr><tr><td>PRKCD</td><td>9</td><td>0.1837</td><td>0.001315</td><td>0.6944</td></tr><tr><td>PRKCE</td><td>8</td><td>0.1633</td><td>0.002119</td><td>0.6429</td></tr><tr><td>PTK6</td><td>6</td><td>0.1224</td><td>0</td><td>1</td></tr><tr><td>PTPN12</td><td>6</td><td>0.1224</td><td>0</td><td>1</td></tr><tr><td>PTPN18</td><td>2</td><td>0.04082</td><td>0</td><td>1</td></tr><tr><td>RHOA</td><td>14</td><td>0.2857</td><td>0.02092</td><td>0.5385</td></tr><tr><td>RNF41</td><td>4</td><td>0.08163</td><td>0.0005669</td><td>0.6667</td></tr><tr><td>RPS27A</td><td>15</td><td>0.3061</td><td>0.02557</td><td>0.5143</td></tr><tr><td>SHC1</td><td>21</td><td>0.4286</td><td>0.01612</td><td>0.6048</td></tr><tr><td>SOS1</td><td>13</td><td>0.2653</td><td>0.001048</td><td>0.8333</td></tr><tr><td>SRC</td><td>30</td><td>0.6122</td><td>0.05932</td><td>0.4529</td></tr><tr><td>STUB1</td><td>8</td><td>0.1633</td><td>0.004884</td><td>0.7143</td></tr><tr><td>UBA52</td><td>6</td><td>0.1224</td><td>0.0003827</td><td>0.8667</td></tr><tr><td>UBB</td><td>6</td><td>0.1224</td><td>0.0006828</td><td>0.8667</td></tr><tr><td>UBC</td><td>9</td><td>0.1837</td><td>0.006896</td><td>0.6111</td></tr><tr><td>USP8</td><td>5</td><td>0.102</td><td>0.0018</td><td>0.6</td></tr><tr><td>YES1</td><td>9</td><td>0.1837</td><td>0.0009068</td><td>0.75</td></tr></tbody></table></div></details>
+<h4>Degree distribution</h4>
+<div class="plot-frame">
+<iframe src="visualization/degree_distribution.html" title="Degree distribution" loading="lazy"></iframe>
+</div>
+<p><a href="visualization/degree_distribution.html" target="_blank" rel="noopener">Open degree distribution separately</a></p>
+<h4>Betweenness centrality distribution</h4>
+<div class="plot-frame">
+<iframe src="visualization/betweenness_distribution.html" title="Betweenness centrality distribution" loading="lazy"></iframe>
+</div>
+<p><a href="visualization/betweenness_distribution.html" target="_blank" rel="noopener">Open betweenness centrality distribution separately</a></p>
+<h4>Clustering coefficient distribution</h4>
+<div class="plot-frame">
+<iframe src="visualization/clustering_distribution.html" title="Clustering coefficient distribution" loading="lazy"></iframe>
+</div>
+<p><a href="visualization/clustering_distribution.html" target="_blank" rel="noopener">Open clustering coefficient distribution separately</a></p>
 <p class="download-links">
 <a href="network/ppi_network.graphml">PPI graph (GraphML)</a> |
 <a href="network/node_metrics.csv">Node metrics (CSV)</a> |
@@ -149,19 +241,27 @@ and functional enrichment.
 <a href="network/network_summary.json">Network summary (JSON)</a>
 </p>
 
-<h2>4. Hub identification</h2>
+<h2 id="hub-identification">4. Hub identification</h2>
 <h3>Degree-based hubs</h3>
 <p>10 candidate hubs identified.</p>
 <div class="table-wrap"><table><thead><tr><th>protein</th><th>rank</th><th>degree</th><th>degree_centrality</th><th>betweenness_centrality</th><th>clustering_coefficient</th><th>selection_method</th><th>selection_value</th></tr></thead><tbody><tr><td>EGFR</td><td>1</td><td>41</td><td>0.8367</td><td>0.2338</td><td>0.2902</td><td>top_n</td><td>10</td></tr><tr><td>ERBB2</td><td>2</td><td>36</td><td>0.7347</td><td>0.1646</td><td>0.3317</td><td>top_n</td><td>10</td></tr><tr><td>SRC</td><td>3</td><td>30</td><td>0.6122</td><td>0.05932</td><td>0.4529</td><td>top_n</td><td>10</td></tr><tr><td>EGF</td><td>4</td><td>26</td><td>0.5306</td><td>0.0289</td><td>0.5292</td><td>top_n</td><td>10</td></tr><tr><td>ERBB3</td><td>5</td><td>26</td><td>0.5306</td><td>0.03553</td><td>0.5077</td><td>top_n</td><td>10</td></tr><tr><td>AKT1</td><td>6</td><td>24</td><td>0.4898</td><td>0.03225</td><td>0.5254</td><td>top_n</td><td>10</td></tr><tr><td>HSP90AA1</td><td>7</td><td>24</td><td>0.4898</td><td>0.07519</td><td>0.4094</td><td>top_n</td><td>10</td></tr><tr><td>ERBB4</td><td>8</td><td>23</td><td>0.4694</td><td>0.02542</td><td>0.5573</td><td>top_n</td><td>10</td></tr><tr><td>PIK3CA</td><td>9</td><td>23</td><td>0.4694</td><td>0.02122</td><td>0.6126</td><td>top_n</td><td>10</td></tr><tr><td>KRAS</td><td>10</td><td>21</td><td>0.4286</td><td>0.01437</td><td>0.619</td><td>top_n</td><td>10</td></tr></tbody></table></div>
+<div class="plot-frame">
+<iframe src="visualization/degree_hubs.html" title="Degree hub ranking" loading="lazy"></iframe>
+</div>
+<p><a href="visualization/degree_hubs.html" target="_blank" rel="noopener">Open degree hub ranking separately</a></p>
 <p><a href="hubs/degree_hubs.csv">Download complete degree hub table (CSV)</a></p>
 
 <h3>Betweenness-based hubs</h3>
 <p>10 candidate hubs identified.</p>
 <div class="table-wrap"><table><thead><tr><th>protein</th><th>rank</th><th>degree</th><th>degree_centrality</th><th>betweenness_centrality</th><th>clustering_coefficient</th><th>selection_method</th><th>selection_value</th></tr></thead><tbody><tr><td>EGFR</td><td>1</td><td>41</td><td>0.8367</td><td>0.2338</td><td>0.2902</td><td>top_n</td><td>10</td></tr><tr><td>ERBB2</td><td>2</td><td>36</td><td>0.7347</td><td>0.1646</td><td>0.3317</td><td>top_n</td><td>10</td></tr><tr><td>HSP90AA1</td><td>3</td><td>24</td><td>0.4898</td><td>0.07519</td><td>0.4094</td><td>top_n</td><td>10</td></tr><tr><td>SRC</td><td>4</td><td>30</td><td>0.6122</td><td>0.05932</td><td>0.4529</td><td>top_n</td><td>10</td></tr><tr><td>ERBB3</td><td>5</td><td>26</td><td>0.5306</td><td>0.03553</td><td>0.5077</td><td>top_n</td><td>10</td></tr><tr><td>AKT1</td><td>6</td><td>24</td><td>0.4898</td><td>0.03225</td><td>0.5254</td><td>top_n</td><td>10</td></tr><tr><td>EGF</td><td>7</td><td>26</td><td>0.5306</td><td>0.0289</td><td>0.5292</td><td>top_n</td><td>10</td></tr><tr><td>RPS27A</td><td>8</td><td>15</td><td>0.3061</td><td>0.02557</td><td>0.5143</td><td>top_n</td><td>10</td></tr><tr><td>ERBB4</td><td>9</td><td>23</td><td>0.4694</td><td>0.02542</td><td>0.5573</td><td>top_n</td><td>10</td></tr><tr><td>PIK3CA</td><td>10</td><td>23</td><td>0.4694</td><td>0.02122</td><td>0.6126</td><td>top_n</td><td>10</td></tr></tbody></table></div>
+<div class="plot-frame">
+<iframe src="visualization/betweenness_hubs.html" title="Betweenness hub ranking" loading="lazy"></iframe>
+</div>
+<p><a href="visualization/betweenness_hubs.html" target="_blank" rel="noopener">Open betweenness hub ranking separately</a></p>
 <p><a href="hubs/betweenness_hubs.csv">Download complete betweenness hub table (CSV)</a></p>
 <p><a href="mapping/gene_mapping.csv">Download complete gene mapping (CSV)</a></p>
 
-<h2>5. Functional enrichment</h2>
+<h2 id="functional-enrichment">5. Functional enrichment</h2>
 <h3>Over-representation analysis (ORA)</h3>
 <p class="section-note">The tables show up to 20 significant terms ordered by statistical significance. Download the CSV files for the complete results.</p>
 <h4>Degree</h4>
@@ -183,7 +283,7 @@ and functional enrichment.
 <div class="table-wrap"><table><thead><tr><th>Collection</th><th>Term</th><th class="numeric-column">NES</th><th class="numeric-column">Nominal p-value</th><th class="numeric-column">FDR q-value</th><th>Leading-edge genes</th></tr></thead><tbody><tr><td>GO MF</td><td>GOMF_ADENYL_NUCLEOTIDE_BINDING</td><td class="numeric-column">1.333</td><td class="numeric-column">0.001</td><td class="numeric-column">0.01101</td><td>EGFR;ERBB2;HSP90AA1;SRC;ERBB3;AKT1</td></tr></tbody></table></div>
 <p class="download-links">Complete GSEA results: <a href="enrichment/gsea_betweenness_go_bp.csv">GO BP CSV</a> | <a href="enrichment/gsea_betweenness_go_mf.csv">GO MF CSV</a> | <a href="enrichment/gsea_betweenness_go_cc.csv">GO CC CSV</a> | <a href="enrichment/gsea_betweenness_pathways.csv">PATHWAYS CSV</a></p>
 
-<h2>6. Interactive network</h2>
+<h2 id="interactive-network">6. Interactive network</h2>
 <p class="section-note">
 Explore the network directly below. The visualization supports interactive
 navigation and node/edge inspection. A standalone version is also available.
@@ -202,9 +302,15 @@ Open the network visualization in a separate tab
 </a>
 </p>
 
-<h2>7. Output files and metadata</h2>
-<p><a href="analysis_metadata.json">Analysis metadata (JSON)</a></p>
+<h2 id="output-files">7. Reproducibility metadata</h2>
+<p>
+This JSON file records the parameters used for the analysis, network
+statistics, gene-set files and the list of generated output files.
+It is intended for traceability and reproducibility.
+</p>
+<p><a href="analysis_metadata.json">Open technical metadata (JSON)</a></p>
 
 <p class="metadata">Generated by PPI Network Analysis reporting module.</p>
+</main>
 </body>
 </html>

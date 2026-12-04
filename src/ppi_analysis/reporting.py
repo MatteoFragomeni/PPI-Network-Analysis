@@ -14,7 +14,14 @@ import networkx as nx
 import numpy as np
 import pandas as pd
 
-from .visualization import create_interactive_network
+from .visualization import (
+    create_interactive_network,
+    plot_betweenness_distribution,
+    plot_betweenness_hubs,
+    plot_clustering_distribution,
+    plot_degree_distribution,
+    plot_degree_hubs,
+)
 
 
 logger = logging.getLogger(__name__)
@@ -446,21 +453,56 @@ def save_enrichment_results(results: dict, output_path: Path) -> None:
 # ---------------------------------------------------------------------
 
 def save_visualization(results: dict, output_path: Path) -> Path:
-    """Generate the interactive PPI network visualization."""
+    """Generate the interactive PPI network and metric visualizations."""
 
     visualization_dir = output_path / "visualization"
     visualization_dir.mkdir(parents=True, exist_ok=True)
 
-    output_file = visualization_dir / "network.html"
+    # Interactive PPI network.
+    network_file = visualization_dir / "network.html"
 
     create_interactive_network(
         graph=results["graph"],
         metrics=results["metrics"],
         hubs=results["hubs"],
-        output_file=output_file,
+        output_file=network_file,
     )
 
-    return output_file
+    # Node-level metric distributions.
+    plot_degree_distribution(
+        metrics=results["metrics"],
+        output_file=visualization_dir / "degree_distribution.html",
+    )
+
+    plot_betweenness_distribution(
+        metrics=results["metrics"],
+        output_file=visualization_dir / "betweenness_distribution.html",
+    )
+
+    plot_clustering_distribution(
+        metrics=results["metrics"],
+        output_file=visualization_dir / "clustering_distribution.html",
+    )
+
+    # Hub ranking plots.
+    plot_degree_hubs(
+        metrics=results["metrics"],
+        hubs=results["hubs"]["degree_hubs"],
+        output_file=visualization_dir / "degree_hubs.html",
+    )
+
+    plot_betweenness_hubs(
+        metrics=results["metrics"],
+        hubs=results["hubs"]["betweenness_hubs"],
+        output_file=visualization_dir / "betweenness_hubs.html",
+    )
+
+    logger.info(
+        "Generated network visualization and five metric plots in %s.",
+        visualization_dir,
+    )
+
+    return network_file
 
 
 # ---------------------------------------------------------------------
@@ -869,7 +911,7 @@ def _enrichment_section(results: dict) -> str:
     """Build consolidated ORA and GSEA tables with links to complete CSVs."""
 
     sections = [
-        "<h2>5. Functional enrichment</h2>",
+        '<h2 id="functional-enrichment">5. Functional enrichment</h2>', 
         "<h3>Over-representation analysis (ORA)</h3>",
         (
             '<p class="section-note">The tables show up to 20 significant '
@@ -949,6 +991,32 @@ def _enrichment_section(results: dict) -> str:
     return "\n".join(sections)
 
 
+def _visualization_embed(
+    output_path: Path,
+    title: str,
+    filename: str,
+) -> str:
+    """Embed one Plotly visualization when its HTML file is available."""
+
+    visualization_file = output_path / "visualization" / filename
+
+    if not visualization_file.is_file():
+        return ""
+
+    relative_path = f"visualization/{filename}"
+    safe_title = html.escape(title)
+
+    return "\n".join([
+        f'<div class="plot-frame">',
+        f'<iframe src="{relative_path}" title="{safe_title}" loading="lazy"></iframe>',
+        "</div>",
+        (
+            f'<p><a href="{relative_path}" target="_blank" '
+            f'rel="noopener">Open {safe_title.lower()} separately</a></p>'
+        ),
+    ])
+
+
 def generate_report(
     results: dict,
     output_path: Path,
@@ -1001,12 +1069,39 @@ def generate_report(
 * {{ box-sizing: border-box; }}
 body {{
     font-family: Arial, sans-serif;
-    max-width: 1200px;
-    margin: 36px auto;
-    padding: 0 24px 48px;
+    margin: 0;
     line-height: 1.55;
     color: var(--ink);
     background: #ffffff;
+}}
+.report-index {{
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    overflow-y: auto;
+    padding: 28px 20px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+}}
+.report-index h2 {{
+    margin: 0 0 16px;
+    padding: 0;
+    border: 0;
+    font-size: 1.15em;
+}}
+.report-index ol {{
+    margin: 0;
+    padding-left: 22px;
+}}
+.report-index li {{ margin: 11px 0; }}
+.report-index a {{ text-decoration: none; }}
+.report-index a:hover {{ text-decoration: underline; }}
+.report-content {{
+    max-width: 1260px;
+    margin-left: 260px;
+    padding: 32px 36px 56px;
 }}
 h1, h2, h3, h4, h5 {{ color: var(--accent); }}
 h1 {{ border-bottom: 3px solid var(--accent); padding-bottom: 12px; }}
@@ -1079,22 +1174,72 @@ th.numeric-column, td.numeric-column {{
     height: 100%;
     border: 0;
 }}
+.plot-frame {{
+    width: 100%;
+    height: 540px;
+    margin: 16px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface);
+}}
+.plot-frame iframe {{
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}}
+@media (max-width: 850px) {{
+    .report-index {{
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        width: 100%;
+        max-height: none;
+        padding: 12px 18px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+    }}
+    .report-index h2 {{ margin-bottom: 6px; }}
+    .report-index ol {{ columns: 2; column-gap: 24px; }}
+    .report-index li {{ margin: 4px 0; }}
+    .report-content {{
+        margin-left: 0;
+        padding: 22px 18px 40px;
+    }}
+}}
 @media (max-width: 650px) {{
     .network-frame {{ height: 680px; }}
-    body {{ margin: 18px auto; padding: 0 12px 32px; }}
+    .plot-frame {{ height: 460px; }}
+    .report-index ol {{ columns: 1; }}
+    .report-content {{ padding: 18px 12px 32px; }}
     th, td {{ padding: 7px; }}
 }}
 </style>
 </head>
 <body>
 
+<nav class="report-index" aria-label="Report contents">
+    <h2>Contents</h2>
+    <ol>
+        <li><a href="#analysis-overview">Analysis overview</a></li>
+        <li><a href="#data-retrieval">Data retrieval and preprocessing</a></li>
+        <li><a href="#network-topology">Network topology and metrics</a></li>
+        <li><a href="#hub-identification">Hub identification</a></li>
+        <li><a href="#functional-enrichment">Functional enrichment</a></li>
+        <li><a href="#interactive-network">Interactive network</a></li>
+        <li><a href="#output-files">Reproducibility metadata</a></li>
+    </ol>
+</nav>
+
+<main class="report-content">
 <h1>Protein-Protein Interaction Network Analysis</h1>
 <p class="metadata">
 Analysis ID: {html.escape(output_path.name)}<br>
 Execution timestamp: {html.escape(analysis_timestamp)}
 </p>
 
-<h2>1. Analysis overview</h2>
+<h2 id="analysis-overview">1. Analysis overview</h2>
 <p>
 This report summarizes STRING data retrieval, network construction,
 topological metrics, hub identification, gene identifier mapping
@@ -1113,7 +1258,7 @@ and functional enrichment.
     <span class="stat-label">Significant GSEA terms</span></div>
 </div>
 
-<h2>2. Data retrieval and preprocessing</h2>
+<h2 id="data-retrieval">2. Data retrieval and preprocessing</h2>
 {_html_table(pd.DataFrame([
     ["Input proteins", input_count],
     ["STRING mapped proteins", len(results["mapping"])],
@@ -1131,11 +1276,17 @@ and functional enrichment.
 <a href="preprocessing/processing_summary.json">Preprocessing summary (JSON)</a>
 </p>
 
-<h2>3. Network topology</h2>
+<h2 id="network-topology">3. Network topology</h2>
 {_summary_table(summary)}
 <h3>Node-level metrics</h3>
 <p class="section-note">Metrics for all proteins in the network.</p>
 {_expandable_html_table(node_metrics, initial_rows=10, label="Show all proteins")}
+<h4>Degree distribution</h4>
+{_visualization_embed(output_path, "Degree distribution", "degree_distribution.html")}
+<h4>Betweenness centrality distribution</h4>
+{_visualization_embed(output_path, "Betweenness centrality distribution", "betweenness_distribution.html")}
+<h4>Clustering coefficient distribution</h4>
+{_visualization_embed(output_path, "Clustering coefficient distribution", "clustering_distribution.html")}
 <p class="download-links">
 <a href="network/ppi_network.graphml">PPI graph (GraphML)</a> |
 <a href="network/node_metrics.csv">Node metrics (CSV)</a> |
@@ -1143,21 +1294,23 @@ and functional enrichment.
 <a href="network/network_summary.json">Network summary (JSON)</a>
 </p>
 
-<h2>4. Hub identification</h2>
+<h2 id="hub-identification">4. Hub identification</h2>
 <h3>Degree-based hubs</h3>
 <p>{len(degree_hubs)} candidate hubs identified.</p>
 {_html_table(degree_hubs)}
+{_visualization_embed(output_path, "Degree hub ranking", "degree_hubs.html")}
 <p><a href="hubs/degree_hubs.csv">Download complete degree hub table (CSV)</a></p>
 
 <h3>Betweenness-based hubs</h3>
 <p>{len(betweenness_hubs)} candidate hubs identified.</p>
 {_html_table(betweenness_hubs)}
+{_visualization_embed(output_path, "Betweenness hub ranking", "betweenness_hubs.html")}
 <p><a href="hubs/betweenness_hubs.csv">Download complete betweenness hub table (CSV)</a></p>
 <p><a href="mapping/gene_mapping.csv">Download complete gene mapping (CSV)</a></p>
 
 {_enrichment_section(results)}
 
-<h2>6. Interactive network</h2>
+<h2 id="interactive-network">6. Interactive network</h2>
 <p class="section-note">
 Explore the network directly below. The visualization supports interactive
 navigation and node/edge inspection. A standalone version is also available.
@@ -1176,10 +1329,16 @@ Open the network visualization in a separate tab
 </a>
 </p>
 
-<h2>7. Output files and metadata</h2>
-<p><a href="analysis_metadata.json">Analysis metadata (JSON)</a></p>
+<h2 id="output-files">7. Reproducibility metadata</h2>
+<p>
+This JSON file records the parameters used for the analysis, network
+statistics, gene-set files and the list of generated output files.
+It is intended for traceability and reproducibility.
+</p>
+<p><a href="analysis_metadata.json">Open technical metadata (JSON)</a></p>
 
 <p class="metadata">Generated by PPI Network Analysis reporting module.</p>
+</main>
 </body>
 </html>
 """

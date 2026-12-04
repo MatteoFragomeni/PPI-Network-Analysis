@@ -1,11 +1,11 @@
 {
-    "analysis_id": "analysis_20261204_130914",
-    "analysis_timestamp": "2026-12-04T13:09:14+01:00",
+    "analysis_id": "analysis_20261204_170357",
+    "analysis_timestamp": "2026-12-04T17:03:57+01:00",
     "reporting_version": "1.0",
     "parameters": {
         "species": 9606,
         "network_type": "functional",
-        "confidence_threshold": 700.0,
+        "confidence_threshold": 700,
         "add_nodes": 0,
         "timeout": 30
     },
@@ -61,6 +61,12 @@
         "network\\node_metrics.csv",
         "network\\ppi_network.graphml",
         "preprocessing\\processing_summary.json",
-        "visualization\\network.html"
+        "visualization\\betweenness_distribution.html",
+        "visualization\\betweenness_hubs.html",
+        "visualization\\clustering_distribution.html",
+        "visualization\\degree_distribution.html",
+        "visualization\\degree_hubs.html",
+        "visualization\\network.html",
+        "visualization\\plotly.min.js"
     ]
 }

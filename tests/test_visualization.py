@@ -10,8 +10,12 @@ from ppi_analysis.visualization import (
     _format_edge_title,
     _format_node_title,
     create_interactive_network,
+    plot_betweenness_distribution,
+    plot_betweenness_hubs,
+    plot_clustering_distribution,
+    plot_degree_distribution,
+    plot_degree_hubs,
 )
-
 
 def extract_pyvis_dataset(html_content: str, dataset_name: str) -> list:
     """Extract a serialized PyVis node or edge dataset from HTML."""
@@ -99,6 +103,7 @@ def test_metrics():
             "protein": ["TP53", "EGFR", "MDM2", "BRCA1"],
             "degree": [2, 2, 2, 0],
             "betweenness_centrality": [0.0, 0.0, 0.0, 0.0],
+            "clustering_coefficient": [1.0, 1.0, 1.0, 0.0],
         }
     )
 
@@ -611,3 +616,368 @@ def test_rejects_invalid_edge_score(
             hubs=test_hubs,
             output_file=tmp_path / "network.html",
         )
+
+
+# ---------------------------------------------------------------------
+# Plotly metric distribution tests
+# ---------------------------------------------------------------------
+
+def test_creates_degree_distribution_plot(test_metrics, tmp_path):
+    """The degree distribution is exported as an HTML visualization."""
+
+    output_file = tmp_path / "degree_distribution.html"
+
+    result = plot_degree_distribution(
+        metrics=test_metrics,
+        output_file=output_file,
+    )
+
+    assert result == output_file
+    assert output_file.is_file()
+
+    content = output_file.read_text(encoding="utf-8")
+
+    assert "Degree distribution" in content
+    assert "Degree" in content
+    assert "Number of proteins" in content
+
+
+def test_creates_betweenness_distribution_plot(test_metrics, tmp_path):
+    """The betweenness distribution is exported as HTML."""
+
+    output_file = tmp_path / "betweenness_distribution.html"
+
+    result = plot_betweenness_distribution(
+        metrics=test_metrics,
+        output_file=output_file,
+    )
+
+    assert result == output_file
+    assert output_file.is_file()
+
+    content = output_file.read_text(encoding="utf-8")
+
+    assert "Betweenness centrality distribution" in content
+    assert "Betweenness centrality" in content
+
+
+def test_creates_clustering_distribution_plot(test_metrics, tmp_path):
+    """The clustering coefficient distribution is exported as HTML."""
+
+    output_file = tmp_path / "clustering_distribution.html"
+
+    result = plot_clustering_distribution(
+        metrics=test_metrics,
+        output_file=output_file,
+    )
+
+    assert result == output_file
+    assert output_file.is_file()
+
+    content = output_file.read_text(encoding="utf-8")
+
+    assert "Clustering coefficient distribution" in content
+    assert "Clustering coefficient" in content
+
+
+# ---------------------------------------------------------------------
+# Plotly hub ranking tests
+# ---------------------------------------------------------------------
+
+def test_creates_degree_hub_plot(test_metrics, test_hubs, tmp_path):
+    """The degree hub ranking is exported as an HTML bar chart."""
+
+    output_file = tmp_path / "degree_hubs.html"
+
+    result = plot_degree_hubs(
+        metrics=test_metrics,
+        hubs=test_hubs["degree_hubs"],
+        output_file=output_file,
+    )
+
+    assert result == output_file
+    assert output_file.is_file()
+
+    content = output_file.read_text(encoding="utf-8")
+
+    assert "Top proteins ranked by degree" in content
+    assert "Degree" in content
+    assert "TP53" in content
+    assert "EGFR" in content
+
+
+def test_creates_betweenness_hub_plot(test_metrics, test_hubs, tmp_path):
+    """The betweenness hub ranking is exported as an HTML bar chart."""
+
+    output_file = tmp_path / "betweenness_hubs.html"
+
+    result = plot_betweenness_hubs(
+        metrics=test_metrics,
+        hubs=test_hubs["betweenness_hubs"],
+        output_file=output_file,
+    )
+
+    assert result == output_file
+    assert output_file.is_file()
+
+    content = output_file.read_text(encoding="utf-8")
+
+    assert "Top proteins ranked by betweenness centrality" in content
+    assert "Betweenness centrality" in content
+    assert "TP53" in content
+    assert "MDM2" in content
+
+
+def test_hub_plot_preserves_rank_order(
+    test_metrics,
+    test_hubs,
+    tmp_path,
+):
+    """Rank 1 is displayed above rank 2 in the horizontal bar chart."""
+
+    from unittest.mock import patch
+
+    from ppi_analysis import visualization
+
+    captured_figures = []
+
+    def capture_figure(figure, output_file):
+        captured_figures.append(figure)
+        return output_file
+
+    with patch.object(
+        visualization,
+        "_write_plotly_figure",
+        side_effect=capture_figure,
+    ):
+        plot_degree_hubs(
+            metrics=test_metrics,
+            hubs=test_hubs["degree_hubs"],
+            output_file=tmp_path / "degree_hubs.html",
+        )
+
+    assert len(captured_figures) == 1
+
+    figure = captured_figures[0]
+
+    # The trace contains the proteins in reverse order.
+    assert list(figure.data[0].y) == ["EGFR", "TP53"]
+
+    # For a horizontal bar chart, the last category is displayed at the top.
+    assert list(figure.layout.yaxis.categoryarray) == ["EGFR", "TP53"]
+    assert figure.layout.yaxis.categoryarray[-1] == "TP53"
+
+
+# ---------------------------------------------------------------------
+# Plotly offline support tests
+# ---------------------------------------------------------------------
+
+def test_plotly_javascript_is_saved_locally(test_metrics, tmp_path):
+    """Plotly JavaScript is saved locally for offline visualization."""
+
+    output_file = tmp_path / "degree_distribution.html"
+
+    plot_degree_distribution(
+        metrics=test_metrics,
+        output_file=output_file,
+    )
+
+    javascript_file = tmp_path / "plotly.min.js"
+
+    assert javascript_file.is_file()
+    assert javascript_file.stat().st_size > 0
+
+    content = output_file.read_text(encoding="utf-8")
+
+    assert "plotly.min.js" in content
+
+
+def test_multiple_plots_share_local_plotly_javascript(
+    test_metrics,
+    tmp_path,
+):
+    """Multiple visualizations share one local Plotly JavaScript file."""
+
+    plot_degree_distribution(
+        metrics=test_metrics,
+        output_file=tmp_path / "degree_distribution.html",
+    )
+
+    plot_betweenness_distribution(
+        metrics=test_metrics,
+        output_file=tmp_path / "betweenness_distribution.html",
+    )
+
+    javascript_file = tmp_path / "plotly.min.js"
+
+    assert javascript_file.is_file()
+
+    degree_html = (
+        tmp_path / "degree_distribution.html"
+    ).read_text(encoding="utf-8")
+
+    betweenness_html = (
+        tmp_path / "betweenness_distribution.html"
+    ).read_text(encoding="utf-8")
+
+    assert "plotly.min.js" in degree_html
+    assert "plotly.min.js" in betweenness_html
+
+
+# ---------------------------------------------------------------------
+# Plotly input validation tests
+# ---------------------------------------------------------------------
+
+def test_rejects_missing_degree_column(tmp_path):
+    """Degree distribution requires the degree column."""
+
+    metrics = pd.DataFrame(
+        {
+            "protein": ["TP53", "EGFR"],
+            "betweenness_centrality": [0.1, 0.2],
+        }
+    )
+
+    with pytest.raises(ValueError, match="missing required columns"):
+        plot_degree_distribution(
+            metrics=metrics,
+            output_file=tmp_path / "degree.html",
+        )
+
+
+def test_rejects_missing_clustering_column(tmp_path):
+    """Clustering distribution requires clustering coefficients."""
+
+    metrics = pd.DataFrame(
+        {
+            "protein": ["TP53", "EGFR"],
+            "degree": [2, 1],
+            "betweenness_centrality": [0.1, 0.2],
+        }
+    )
+
+    with pytest.raises(ValueError, match="missing required columns"):
+        plot_clustering_distribution(
+            metrics=metrics,
+            output_file=tmp_path / "clustering.html",
+        )
+
+
+def test_rejects_negative_degree_values(test_metrics, tmp_path):
+    """Negative degree values are rejected."""
+
+    metrics = test_metrics.copy()
+    metrics.loc[0, "degree"] = -1
+
+    with pytest.raises(ValueError, match="negative values"):
+        plot_degree_distribution(
+            metrics=metrics,
+            output_file=tmp_path / "degree.html",
+        )
+
+
+def test_rejects_clustering_coefficient_above_one(
+    test_metrics,
+    tmp_path,
+):
+    """Clustering coefficients greater than one are rejected."""
+
+    metrics = test_metrics.copy()
+    metrics.loc[0, "clustering_coefficient"] = 1.5
+
+    with pytest.raises(ValueError, match="between zero and one"):
+        plot_clustering_distribution(
+            metrics=metrics,
+            output_file=tmp_path / "clustering.html",
+        )
+
+
+def test_rejects_hub_missing_from_metrics(test_metrics, tmp_path):
+    """Hub proteins must have corresponding network metrics."""
+
+    hubs = pd.DataFrame(
+        {
+            "protein": ["UNKNOWN"],
+            "rank": [1],
+        }
+    )
+
+    with pytest.raises(ValueError, match="absent from metrics"):
+        plot_degree_hubs(
+            metrics=test_metrics,
+            hubs=hubs,
+            output_file=tmp_path / "degree_hubs.html",
+        )
+
+
+def test_rejects_invalid_hub_rank(test_metrics, tmp_path):
+    """Hub ranks must be positive."""
+
+    hubs = pd.DataFrame(
+        {
+            "protein": ["TP53"],
+            "rank": [0],
+        }
+    )
+
+    with pytest.raises(ValueError, match="greater than zero"):
+        plot_degree_hubs(
+            metrics=test_metrics,
+            hubs=hubs,
+            output_file=tmp_path / "degree_hubs.html",
+        )
+
+
+def test_rejects_invalid_plot_output_extension(test_metrics, tmp_path):
+    """Plotly visualizations require an HTML output path."""
+
+    with pytest.raises(ValueError, match=r"\.html"):
+        plot_degree_distribution(
+            metrics=test_metrics,
+            output_file=tmp_path / "degree.csv",
+        )
+
+
+# ---------------------------------------------------------------------
+# Empty input tests
+# ---------------------------------------------------------------------
+
+def test_creates_distribution_plot_with_empty_metrics(tmp_path):
+    """An empty metric table produces a valid empty histogram."""
+
+    metrics = pd.DataFrame(
+        {
+            "protein": pd.Series(dtype=str),
+            "degree": pd.Series(dtype=float),
+        }
+    )
+
+    output_file = tmp_path / "degree_distribution.html"
+
+    result = plot_degree_distribution(
+        metrics=metrics,
+        output_file=output_file,
+    )
+
+    assert result.is_file()
+
+
+def test_creates_hub_plot_with_empty_hubs(test_metrics, tmp_path):
+    """An empty hub table produces a valid empty ranking chart."""
+
+    hubs = pd.DataFrame(
+        {
+            "protein": pd.Series(dtype=str),
+            "rank": pd.Series(dtype=int),
+        }
+    )
+
+    output_file = tmp_path / "degree_hubs.html"
+
+    result = plot_degree_hubs(
+        metrics=test_metrics,
+        hubs=hubs,
+        output_file=output_file,
+    )
+
+    assert result.is_file()

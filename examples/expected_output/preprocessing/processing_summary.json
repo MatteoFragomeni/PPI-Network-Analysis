@@ -18,6 +18,6 @@
         "input_rows": 877,
         "retained_rows": 330,
         "removed_rows": 547,
-        "threshold": 700.0
+        "threshold": 700
     }
 }
