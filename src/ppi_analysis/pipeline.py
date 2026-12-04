@@ -13,11 +13,16 @@ from .preprocessing import (
     preprocess_interactions,
     read_protein_list,
 )
-
 from .network import build_ppi_graph
 from .metrics import calculate_node_metrics, calculate_network_summary
 from .hubs import identify_hubs
 from .mapping import map_network_proteins
+from .enrichment import (
+    ENRICHMENT_COLUMNS,
+    SUPPORTED_SOURCES,
+    prepare_enrichment_inputs,
+    run_gprofiler_enrichment,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -123,8 +128,6 @@ def run_data_pipeline(
     }
 
 
-
-
 def run_analysis_pipeline(
     protein_file: str | Path,
     species: int = 9606,
@@ -135,14 +138,15 @@ def run_analysis_pipeline(
     hub_method: str = "top_n",
     hub_value: int | float = 10,
 ) -> dict[str, Any]:
-    """Execute data retrieval, network construction and network analysis.
+    """Execute the complete PPI network and functional enrichment analysis.
 
     Parameters
     ----------
     protein_file : str or pathlib.Path
         CSV or TSV file containing the input protein identifiers.
     species : int, default=9606
-        NCBI taxonomy identifier of the organism.
+        NCBI taxonomy identifier. Functional enrichment currently
+        supports Homo sapiens only (9606).
     network_type : str, default="functional"
         STRING network type: "functional" or "physical".
     confidence_threshold : float, default=700
@@ -159,10 +163,23 @@ def run_analysis_pipeline(
     Returns
     -------
     dict
-        Data retrieval results, graph, node-level metrics,
-        network summary and hub selections.
+        Data retrieval results, graph, gene mapping, network metrics,
+        hub selections, enrichment inputs and ORA results.
+
+    Raises
+    ------
+    ValueError
+        If functional enrichment is requested for an unsupported organism.
     """
     logger.info("Starting complete PPI network analysis.")
+
+    # Functional enrichment and the selected gene-set resources
+    # currently support Homo sapiens only.
+    if species != 9606:
+        raise ValueError(
+            "Functional enrichment and GSEA are currently "
+            "supported only for Homo sapiens (taxonomy ID 9606)."
+        )
 
     # Step 1: Retrieve and preprocess PPI data.
     data_results = run_data_pipeline(
@@ -207,8 +224,6 @@ def run_analysis_pipeline(
         value=hub_value,
     )
 
-
-
     logger.info(
         "Network analysis completed: %d degree hubs and "
         "%d betweenness hubs selected.",
@@ -216,7 +231,65 @@ def run_analysis_pipeline(
         len(hubs["betweenness_hubs"]),
     )
 
-    # Preserve all previous data pipeline results.
+    # Step 7: Prepare functional enrichment inputs.
+    enrichment_inputs = prepare_enrichment_inputs(
+        mapping=gene_mapping,
+        hubs=hubs,
+    )
+
+    # Initialize both ORA result tables with a consistent schema.
+    ora_results = {
+        "degree": pd.DataFrame(columns=ENRICHMENT_COLUMNS),
+        "betweenness": pd.DataFrame(columns=ENRICHMENT_COLUMNS),
+    }
+
+    background_genes = enrichment_inputs["background_genes"]
+
+    # Step 8: Perform over-representation analysis.
+    if background_genes:
+
+        sources = sorted(SUPPORTED_SOURCES)
+
+        logger.info(
+            "Starting ORA: %d background genes, "
+            "%d degree genes and %d betweenness genes.",
+            len(background_genes),
+            len(enrichment_inputs["degree_genes"]),
+            len(enrichment_inputs["betweenness_genes"]),
+        )
+
+        # Degree-based hub enrichment.
+        ora_results["degree"] = run_gprofiler_enrichment(
+            query_genes=enrichment_inputs["degree_genes"],
+            background_genes=background_genes,
+            sources=sources,
+            organism="hsapiens",
+            timeout=timeout,
+        )
+
+        # Betweenness-based hub enrichment.
+        ora_results["betweenness"] = run_gprofiler_enrichment(
+            query_genes=enrichment_inputs["betweenness_genes"],
+            background_genes=background_genes,
+            sources=sources,
+            organism="hsapiens",
+            timeout=timeout,
+        )
+
+        logger.info(
+            "ORA completed: %d degree terms and "
+            "%d betweenness terms returned.",
+            len(ora_results["degree"]),
+            len(ora_results["betweenness"]),
+        )
+
+    else:
+        logger.warning(
+            "ORA skipped: no eligible proteins are available "
+            "for the enrichment background."
+        )
+
+    # Preserve all pipeline results.
     results = {
         **data_results,
         "graph": graph,
@@ -224,6 +297,10 @@ def run_analysis_pipeline(
         "metrics": metrics,
         "network_summary": network_summary,
         "hubs": hubs,
+        "enrichment_inputs": enrichment_inputs,
+        "ora_results": ora_results,
     }
+
+    logger.info("Complete PPI analysis pipeline finished successfully.")
 
     return results

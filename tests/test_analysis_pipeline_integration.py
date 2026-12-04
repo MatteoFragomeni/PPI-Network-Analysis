@@ -6,7 +6,7 @@ import ppi_analysis.pipeline as pipeline_module
 
 
 def test_analysis_pipeline_integrates_network_metrics_and_hubs(monkeypatch):
-    """Test data pipeline integration with graph, mapping and network analysis."""
+    """Test integration of graph, mapping, network analysis and ORA."""
 
     # Synthetic STRING mapping.
     mapping = pd.DataFrame(
@@ -87,6 +87,9 @@ def test_analysis_pipeline_integrates_network_metrics_and_hubs(monkeypatch):
         }
     )
 
+    # Store g:Profiler calls for later verification.
+    ora_calls = []
+
     # Mock the external data pipeline.
     def mock_run_data_pipeline(**kwargs):
         return data_results
@@ -100,6 +103,32 @@ def test_analysis_pipeline_integrates_network_metrics_and_hubs(monkeypatch):
 
         return gene_mapping
 
+    # Mock g:Profiler ORA.
+    def mock_run_gprofiler_enrichment(
+        query_genes,
+        background_genes,
+        sources,
+        organism,
+        timeout,
+    ):
+        ora_calls.append(
+            {
+                "query_genes": query_genes,
+                "background_genes": background_genes,
+                "sources": sources,
+                "organism": organism,
+                "timeout": timeout,
+            }
+        )
+
+        return pd.DataFrame(
+            {
+                "source": ["GO:BP"],
+                "term_id": ["GO:0000001"],
+                "term_name": ["synthetic biological process"],
+            }
+        )
+
     monkeypatch.setattr(
         pipeline_module,
         "run_data_pipeline",
@@ -110,6 +139,12 @@ def test_analysis_pipeline_integrates_network_metrics_and_hubs(monkeypatch):
         pipeline_module,
         "map_network_proteins",
         mock_map_network_proteins,
+    )
+
+    monkeypatch.setattr(
+        pipeline_module,
+        "run_gprofiler_enrichment",
+        mock_run_gprofiler_enrichment,
     )
 
     # Execute the complete analysis pipeline.
@@ -169,3 +204,62 @@ def test_analysis_pipeline_integrates_network_metrics_and_hubs(monkeypatch):
     assert len(results["gene_mapping"]) == 4
     assert set(results["gene_mapping"]["mapping_status"]) == {"mapped"}
     assert results["gene_mapping"]["ensembl_gene_id"].notna().all()
+
+    # Check enrichment input preparation.
+    enrichment_inputs = results["enrichment_inputs"]
+
+    assert len(enrichment_inputs["background_genes"]) == 4
+    assert len(enrichment_inputs["degree_genes"]) == 2
+    assert len(enrichment_inputs["betweenness_genes"]) == 2
+
+    # Check that two independent ORA analyses were performed.
+    assert len(ora_calls) == 2
+
+    degree_call = ora_calls[0]
+    betweenness_call = ora_calls[1]
+
+    # Each analysis must use its own hub gene list.
+    assert (
+        degree_call["query_genes"]
+        == enrichment_inputs["degree_genes"]
+    )
+
+    assert (
+        betweenness_call["query_genes"]
+        == enrichment_inputs["betweenness_genes"]
+    )
+
+    # Both analyses must use the same statistical background.
+    assert (
+        degree_call["background_genes"]
+        == betweenness_call["background_genes"]
+    )
+
+    assert (
+        degree_call["background_genes"]
+        == enrichment_inputs["background_genes"]
+    )
+
+    # Verify common ORA parameters.
+    expected_sources = {
+        "GO:BP",
+        "GO:MF",
+        "GO:CC",
+        "REAC",
+        "KEGG",
+        "WP",
+    }
+
+    for call in ora_calls:
+        assert set(call["sources"]) == expected_sources
+        assert call["organism"] == "hsapiens"
+        assert call["timeout"] == 30
+
+    # Verify that both ORA results are preserved.
+    assert set(results["ora_results"]) == {
+        "degree",
+        "betweenness",
+    }
+
+    assert len(results["ora_results"]["degree"]) == 1
+    assert len(results["ora_results"]["betweenness"]) == 1
