@@ -181,6 +181,8 @@ def preprocess_interactions(
             "string_id_a",
             "string_id_b",
             "combined_score",
+            "preferred_name_a",
+            "preferred_name_b",
         ]
 
         optional_columns = [
@@ -314,17 +316,21 @@ def preprocess_interactions(
     # Standardize undirected pairs.
     reverse_order = data["protein_a"] > data["protein_b"]
 
-    for column_a, column_b in [
+    column_pairs = [
         ("protein_a", "protein_b"),
         ("string_id_a", "string_id_b"),
-    ]:
-        temporary = data.loc[reverse_order, column_a].copy()
+        ("preferred_name_a", "preferred_name_b"),
+    ]
 
-        data.loc[reverse_order, column_a] = data.loc[
-            reverse_order, column_b
-        ]
+    for column_a, column_b in column_pairs:
+        if column_a in data.columns and column_b in data.columns:
+            temporary = data.loc[reverse_order, column_a].copy()
 
-        data.loc[reverse_order, column_b] = temporary
+            data.loc[reverse_order, column_a] = data.loc[
+                reverse_order, column_b
+            ]
+
+            data.loc[reverse_order, column_b] = temporary
 
     # Preserve every valid original record and all its metadata.
     evidence_table = data.copy(deep=True)
@@ -337,6 +343,10 @@ def preprocess_interactions(
         "string_id_b": "first",
         "combined_score": "max",
     }
+
+    for column in ["preferred_name_a", "preferred_name_b"]:
+        if column in data.columns:
+            aggregation_rules[column] = "first"
 
     for column in evidence_columns:
         if column in data.columns:
@@ -378,6 +388,12 @@ def preprocess_interactions(
         "combined_score",
     ]
 
+    optional_metadata_columns = [
+        column
+        for column in ["preferred_name_a", "preferred_name_b"]
+        if column in cleaned_data.columns
+    ]
+
     optional_columns = [
         column
         for column in evidence_columns
@@ -385,7 +401,10 @@ def preprocess_interactions(
     ]
 
     cleaned_data = cleaned_data[
-        standard_columns + optional_columns + ["duplicate_count"]
+        standard_columns
+        + optional_metadata_columns
+        + optional_columns
+        + ["duplicate_count"]
     ]
 
     logger.info(
