@@ -22,6 +22,8 @@ The software provides an integrated workflow for network construction, topologic
 ```text
 PPI_network_analysis/
 │
+├── docs/
+│   └── architecture.md
 ├── src/
 │   └── ppi_analysis/
 │       ├── __init__.py
